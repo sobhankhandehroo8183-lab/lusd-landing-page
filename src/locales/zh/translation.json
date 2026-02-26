@@ -1,0 +1,28 @@
+{
+  "header": {
+    "home": "首页",
+    "collection": "收藏品",
+    "roadmap": "路线图",
+    "faq": "常见问题",
+    "connectWallet": "连接钱包",
+    "language": "语言"
+  },
+  "hero": {
+    "welcome": "欢迎来到 NFT PRO",
+    "description": "您的优质NFT收藏平台",
+    "getStarted": "开始使用"
+  },
+  "footer": {
+    "about": "关于我们",
+    "quickLinks": "快速链接",
+    "resources": "资源",
+    "followUs": "关注我们",
+    "rights": "版权所有"
+  },
+  "wallet": {
+    "connecting": "连接中...",
+    "address": "钱包地址",
+    "balance": "余额",
+    "disconnect": "断开连接"
+  }
+}

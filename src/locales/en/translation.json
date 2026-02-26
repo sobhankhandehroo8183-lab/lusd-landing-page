@@ -1,0 +1,28 @@
+{
+  "header": {
+    "home": "Home",
+    "collection": "Collection",
+    "roadmap": "Roadmap",
+    "faq": "FAQ",
+    "connectWallet": "Connect Wallet",
+    "language": "Language"
+  },
+  "hero": {
+    "welcome": "Welcome to NFT PRO",
+    "description": "Your premium NFT collection platform",
+    "getStarted": "Get Started"
+  },
+  "footer": {
+    "about": "About",
+    "quickLinks": "Quick Links",
+    "resources": "Resources",
+    "followUs": "Follow Us",
+    "rights": "All rights reserved"
+  },
+  "wallet": {
+    "connecting": "Connecting...",
+    "address": "Address",
+    "balance": "Balance",
+    "disconnect": "Disconnect"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "header": {
+    "home": "الرئيسية",
+    "collection": "المجموعة",
+    "roadmap": "خارطة الطريق",
+    "faq": "الأسئلة الشائعة",
+    "connectWallet": "ربط المحفظة",
+    "language": "اللغة"
+  },
+  "hero": {
+    "welcome": "مرحباً بك في NFT PRO",
+    "description": "منصتك المتميزة لمجموعات NFT",
+    "getStarted": "ابدأ الآن"
+  },
+  "footer": {
+    "about": "عن المنصة",
+    "quickLinks": "روابط سريعة",
+    "resources": "المصادر",
+    "followUs": "تابعنا",
+    "rights": "جميع الحقوق محفوظة"
+  },
+  "wallet": {
+    "connecting": "جاري الاتصال...",
+    "address": "عنوان المحفظة",
+    "balance": "الرصيد",
+    "disconnect": "قطع الاتصال"
+  }
+}

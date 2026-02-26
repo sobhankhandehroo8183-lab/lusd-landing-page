@@ -1,0 +1,28 @@
+{
+  "header": {
+    "home": "خانه",
+    "collection": "مجموعه",
+    "roadmap": "نقشه راه",
+    "faq": "سوالات متداول",
+    "connectWallet": "اتصال کیف پول",
+    "language": "زبان"
+  },
+  "hero": {
+    "welcome": "به NFT PRO خوش آمدید",
+    "description": "پلتفرم برتر مجموعه‌های NFT",
+    "getStarted": "شروع کنید"
+  },
+  "footer": {
+    "about": "درباره ما",
+    "quickLinks": "لینک‌های سریع",
+    "resources": "منابع",
+    "followUs": "ما را دنبال کنید",
+    "rights": "تمام حقوق محفوظ است"
+  },
+  "wallet": {
+    "connecting": "در حال اتصال...",
+    "address": "آدرس کیف پول",
+    "balance": "موجودی",
+    "disconnect": "قطع اتصال"
+  }
+}
