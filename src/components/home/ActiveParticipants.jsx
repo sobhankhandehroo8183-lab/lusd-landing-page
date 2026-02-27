@@ -11,13 +11,12 @@ import {
   BsLightningCharge,
   BsStar,
   BsStarFill,
-  BsStarHalf,
-  BsCheck2Circle,
-  BsCup,
-  BsAward
+  BsAward,
+  BsArrowLeft,
+  BsArrowRight,
+  BsBoxArrowUpRight
 } from 'react-icons/bs';
-import { GiCrown, GiKing, GiQueenCrown, GiDiamondTrophy, GiGoldScarab, GiMedal } from 'react-icons/gi';
-import { FaEthereum } from 'react-icons/fa';
+import { GiCrown, GiKing, GiQueenCrown, GiDiamondTrophy } from 'react-icons/gi';
 import CountUp from 'react-countup';
 import { useInView } from 'react-intersection-observer';
 
@@ -25,7 +24,8 @@ const ActiveParticipants = () => {
   const { t } = useTranslation();
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [hoveredUser, setHoveredUser] = useState(null);
-  const [timeFrame, setTimeFrame] = useState('all');
+  const [selectedRound, setSelectedRound] = useState(12); // دوره پیش‌فرض 12
+  const [showRoundDropdown, setShowRoundDropdown] = useState(false);
   
   const [statsRef, statsInView] = useInView({
     triggerOnce: true,
@@ -52,7 +52,8 @@ const ActiveParticipants = () => {
       achievements: ['early_bird', 'whale', 'vip'],
       level: 99,
       xp: 15200,
-      referrals: 12
+      referrals: 12,
+      round: 12 // دوره 12
     },
     {
       id: 2,
@@ -72,7 +73,8 @@ const ActiveParticipants = () => {
       achievements: ['whale', 'vip'],
       level: 75,
       xp: 9800,
-      referrals: 8
+      referrals: 8,
+      round: 12
     },
     {
       id: 3,
@@ -92,7 +94,8 @@ const ActiveParticipants = () => {
       achievements: ['early_bird'],
       level: 65,
       xp: 8700,
-      referrals: 5
+      referrals: 5,
+      round: 12
     },
     {
       id: 4,
@@ -112,7 +115,8 @@ const ActiveParticipants = () => {
       achievements: [],
       level: 58,
       xp: 7600,
-      referrals: 3
+      referrals: 3,
+      round: 11 // دوره 11
     },
     {
       id: 5,
@@ -132,7 +136,8 @@ const ActiveParticipants = () => {
       achievements: [],
       level: 52,
       xp: 6500,
-      referrals: 2
+      referrals: 2,
+      round: 11
     },
     {
       id: 6,
@@ -152,7 +157,8 @@ const ActiveParticipants = () => {
       achievements: [],
       level: 45,
       xp: 5400,
-      referrals: 1
+      referrals: 1,
+      round: 10 // دوره 10
     },
     {
       id: 7,
@@ -172,7 +178,8 @@ const ActiveParticipants = () => {
       achievements: [],
       level: 38,
       xp: 4200,
-      referrals: 0
+      referrals: 0,
+      round: 10
     },
     {
       id: 8,
@@ -192,9 +199,13 @@ const ActiveParticipants = () => {
       achievements: [],
       level: 31,
       xp: 3500,
-      referrals: 0
+      referrals: 0,
+      round: 9 // دوره 9
     }
   ];
+
+  // لیست دوره‌ها
+  const rounds = [12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
 
   // آمار کلی
   const stats = {
@@ -217,7 +228,7 @@ const ActiveParticipants = () => {
       case 3:
         return <GiQueenCrown className="text-orange-400 text-3xl" />;
       default:
-        return <GiMedal className="text-yellow-400 text-2xl" />;
+        return null;
     }
   };
 
@@ -242,21 +253,17 @@ const ActiveParticipants = () => {
     }
   };
 
-  const filteredParticipants = participants.filter(p => {
-    if (selectedCategory === 'whales') return p.totalTokens >= 100;
-    if (selectedCategory === 'active') return p.streak >= 30;
-    if (selectedCategory === 'new') {
-      const joinDate = new Date(p.joined);
-      const weekAgo = new Date();
-      weekAgo.setDate(weekAgo.getDate() - 7);
-      return joinDate >= weekAgo;
-    }
-    return true;
-  });
+  // فیلتر بر اساس دوره انتخاب شده
+  const filteredParticipants = participants.filter(p => p.round === selectedRound);
+
+  // باز کردن لینک Arbiscan
+  const openArbiscan = (address) => {
+    window.open(`https://arbiscan.io/address/${address}`, '_blank');
+  };
 
   return (
     <section className="py-20 relative overflow-hidden">
-      {/* پس‌زمینه پیشرفته */}
+      {/* پس‌زمینه */}
       <div className="absolute inset-0 bg-gradient-to-b from-gray-900 via-yellow-900/20 to-gray-900">
         <motion.div
           className="absolute inset-0 opacity-30"
@@ -271,7 +278,7 @@ const ActiveParticipants = () => {
         />
       </div>
 
-      {/* ذرات جایزه */}
+      {/* ذرات */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {[...Array(20)].map((_, i) => (
           <motion.div
@@ -368,53 +375,52 @@ const ActiveParticipants = () => {
           ))}
         </motion.div>
 
-        {/* فیلترها */}
+        {/* کامبوباکس انتخاب دوره */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="flex flex-wrap items-center justify-center gap-4 mb-8"
+          className="flex justify-center mb-8"
         >
-          <button
-            onClick={() => setSelectedCategory('all')}
-            className={`px-6 py-3 rounded-xl font-medium transition-all ${
-              selectedCategory === 'all'
-                ? 'bg-gradient-to-r from-yellow-500 to-yellow-600 text-white'
-                : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
-            }`}
-          >
-            {t('hallOfFame.all')}
-          </button>
-          <button
-            onClick={() => setSelectedCategory('whales')}
-            className={`px-6 py-3 rounded-xl font-medium transition-all ${
-              selectedCategory === 'whales'
-                ? 'bg-gradient-to-r from-yellow-500 to-yellow-600 text-white'
-                : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
-            }`}
-          >
-            🐋 {t('stats.whales')}
-          </button>
-          <button
-            onClick={() => setSelectedCategory('active')}
-            className={`px-6 py-3 rounded-xl font-medium transition-all ${
-              selectedCategory === 'active'
-                ? 'bg-gradient-to-r from-yellow-500 to-yellow-600 text-white'
-                : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
-            }`}
-          >
-            ⚡ {t('stats.mostActive')}
-          </button>
-          <button
-            onClick={() => setSelectedCategory('new')}
-            className={`px-6 py-3 rounded-xl font-medium transition-all ${
-              selectedCategory === 'new'
-                ? 'bg-gradient-to-r from-yellow-500 to-yellow-600 text-white'
-                : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
-            }`}
-          >
-            🌟 {t('stats.newThisWeek')}
-          </button>
+          <div className="relative">
+            <button
+              onClick={() => setShowRoundDropdown(!showRoundDropdown)}
+              className="flex items-center gap-2 px-6 py-3 bg-gray-800/80 backdrop-blur-sm rounded-xl border border-yellow-400/30 text-white font-medium hover:border-yellow-400 transition-all"
+            >
+              <span>{t('hallOfFame.selectRound')} {selectedRound}</span>
+              <svg className={`w-4 h-4 transition-transform ${showRoundDropdown ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <AnimatePresence>
+              {showRoundDropdown && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 bg-gray-800/95 backdrop-blur-xl rounded-xl border border-yellow-400/30 p-2 min-w-[150px] z-50"
+                >
+                  {rounds.map((round) => (
+                    <button
+                      key={round}
+                      onClick={() => {
+                        setSelectedRound(round);
+                        setShowRoundDropdown(false);
+                      }}
+                      className={`w-full px-4 py-2 text-right rounded-lg transition-colors ${
+                        selectedRound === round
+                          ? 'bg-yellow-500/20 text-yellow-400'
+                          : 'hover:bg-gray-700 text-white'
+                      }`}
+                    >
+                      {t('hallOfFame.round')} {round}
+                    </button>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </motion.div>
 
         {/* جدول رتبه‌بندی */}
@@ -427,11 +433,10 @@ const ActiveParticipants = () => {
           {/* هدر */}
           <div className="grid grid-cols-12 gap-4 p-4 bg-gradient-to-r from-yellow-900/50 to-orange-900/50 border-b border-gray-700 text-sm font-medium text-gray-300">
             <div className="col-span-1">{t('hallOfFame.rank')}</div>
-            <div className="col-span-3">{t('hallOfFame.participant')}</div>
-            <div className="col-span-2 text-center">{t('hallOfFame.level')}</div>
+            <div className="col-span-4">{t('hallOfFame.participant')}</div>
             <div className="col-span-2 text-center">{t('hallOfFame.tokens')}</div>
             <div className="col-span-2 text-center">{t('hallOfFame.packages')}</div>
-            <div className="col-span-2 text-right">{t('hallOfFame.achievements')}</div>
+            <div className="col-span-3 text-right">{t('hallOfFame.achievements')}</div>
           </div>
 
           {/* ردیف‌ها */}
@@ -447,26 +452,18 @@ const ActiveParticipants = () => {
                 onHoverEnd={() => setHoveredUser(null)}
                 className="grid grid-cols-12 gap-4 p-4 border-b border-gray-700/50 hover:bg-yellow-500/10 transition-all cursor-pointer relative overflow-hidden"
               >
-                {/* نوار پیشرفت سطح در هاور */}
-                <AnimatePresence>
-                  {hoveredUser === user.id && (
-                    <motion.div
-                      initial={{ x: '-100%' }}
-                      animate={{ x: 0 }}
-                      exit={{ x: '100%' }}
-                      className="absolute inset-0 bg-gradient-to-r from-yellow-500/0 via-yellow-500/5 to-orange-500/0"
-                    />
-                  )}
-                </AnimatePresence>
-
                 {/* رتبه */}
                 <div className="col-span-1 flex items-center">
                   {getRankIcon(user.rank)}
-                  <span className="ml-2 text-white font-bold">#{user.rank}</span>
+                  {!getRankIcon(user.rank) && (
+                    <span className="w-6 h-6 rounded-full bg-gray-700 text-white flex items-center justify-center text-xs font-bold">
+                      {user.rank}
+                    </span>
+                  )}
                 </div>
 
                 {/* اطلاعات کاربر */}
-                <div className="col-span-3 flex items-center space-x-3">
+                <div className="col-span-4 flex items-center space-x-3">
                   <div className="w-10 h-10 rounded-full bg-gradient-to-r from-yellow-500 to-yellow-600 flex items-center justify-center text-white font-bold">
                     {user.ens.charAt(0).toUpperCase()}
                   </div>
@@ -479,26 +476,15 @@ const ActiveParticipants = () => {
                         </span>
                       ))}
                     </div>
-                    <div className="flex items-center space-x-2 text-xs text-gray-400">
-                      <BsWallet2 className="text-yellow-400" size={10} />
-                      <span>{user.wallet}</span>
+                    <div className="flex items-center space-x-2 text-xs">
+                      <button
+                        onClick={() => openArbiscan(user.wallet)}
+                        className="text-yellow-400 hover:text-yellow-300 flex items-center gap-1 transition-colors"
+                      >
+                        <span>{user.wallet}</span>
+                        <BsBoxArrowUpRight size={10} />
+                      </button>
                     </div>
-                  </div>
-                </div>
-
-                {/* سطح */}
-                <div className="col-span-2 flex flex-col items-center justify-center">
-                  <div className="flex items-center space-x-1 mb-1">
-                    <BsGraphUp className="text-yellow-400" />
-                    <span className="text-white font-bold">{user.level}</span>
-                  </div>
-                  <div className="w-full bg-gray-700 rounded-full h-1.5">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${(user.xp % 100)}%` }}
-                      transition={{ duration: 1, delay: index * 0.1 }}
-                      className={`h-full rounded-full bg-gradient-to-r ${getLevelColor(user.level)}`}
-                    />
                   </div>
                 </div>
 
@@ -531,12 +517,12 @@ const ActiveParticipants = () => {
                     )}
                   </div>
                   <div className="text-xs text-gray-400">
-                    {user.packages.starter + user.packages.advanced + user.packages.elite} total
+                    {user.packages.starter + user.packages.advanced + user.packages.elite}
                   </div>
                 </div>
 
                 {/* دستاوردها و استریک */}
-                <div className="col-span-2 flex items-center justify-end space-x-3">
+                <div className="col-span-3 flex items-center justify-end space-x-3">
                   <div className="flex items-center space-x-1">
                     <BsFire className="text-orange-400" />
                     <span className="text-sm text-white">{user.streak}</span>
@@ -567,7 +553,13 @@ const ActiveParticipants = () => {
             <GiDiamondTrophy className="text-5xl text-yellow-400 mx-auto mb-3" />
             <h3 className="text-lg font-medium text-gray-300 mb-2">{t('hallOfFame.topHolder')}</h3>
             <p className="text-2xl font-bold text-white mb-1">{stats.topAmount} {t('hallOfFame.tokens')}</p>
-            <p className="text-sm text-gray-400">{stats.topHolder}</p>
+            <button
+              onClick={() => openArbiscan(stats.topHolder)}
+              className="text-sm text-yellow-400 hover:text-yellow-300 flex items-center justify-center gap-1 mx-auto"
+            >
+              <span>{stats.topHolder}</span>
+              <BsBoxArrowUpRight size={10} />
+            </button>
           </motion.div>
 
           {/* بیشترین استریک */}

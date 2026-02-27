@@ -11,7 +11,9 @@ import {
   BsFire,
   BsCheck2,
   BsPlay,
-  BsPause
+  BsPause,
+  BsDash,
+  BsPlus
 } from 'react-icons/bs';
 import { GiDiamondTrophy, GiCrown } from 'react-icons/gi';
 import CountUp from 'react-countup';
@@ -21,6 +23,7 @@ const BuyPackages = () => {
   const { t } = useTranslation();
   const [selectedPackage, setSelectedPackage] = useState(1);
   const [hoveredPackage, setHoveredPackage] = useState(null);
+  const [amount, setAmount] = useState(1);
   const [packageStates, setPackageStates] = useState([
     { id: 1, status: 'running', auto: true },
     { id: 2, status: 'paused', auto: false },
@@ -98,6 +101,23 @@ const BuyPackages = () => {
     ));
   };
 
+  const handleAmountChange = (value) => {
+    const newAmount = parseInt(value) || 0;
+    if (newAmount >= 1) {
+      setAmount(newAmount);
+    }
+  };
+
+  const incrementAmount = () => {
+    setAmount(prev => prev + 1);
+  };
+
+  const decrementAmount = () => {
+    if (amount > 1) {
+      setAmount(prev => prev - 1);
+    }
+  };
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -138,7 +158,7 @@ const BuyPackages = () => {
 
   return (
     <section id="buy-packages" className="py-20 bg-gradient-to-b from-gray-900 to-gray-950 relative overflow-hidden">
-      {/* ذرات پس‌زمینه (Particles) */}
+      {/* ذرات پس‌زمینه */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {[...Array(20)].map((_, i) => (
           <motion.div
@@ -163,7 +183,7 @@ const BuyPackages = () => {
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
-        {/* عنوان بخش با انیمیشن خاص */}
+        {/* عنوان بخش */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -218,6 +238,147 @@ const BuyPackages = () => {
             </div>
           </motion.div>
         </motion.div>
+
+        {/* بخش خرید - با اینپوت اصلاح شده */}
+        <div className="max-w-2xl mx-auto mb-12">
+          <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-700">
+            <h3 className="text-xl font-bold text-white mb-4 text-center">
+              {t('buy.custom')}
+            </h3>
+            
+            {/* دکمه‌های پیش‌فرض 10/20/50 */}
+            <div className="flex justify-center gap-3 mb-6">
+              {[10, 20, 50].map((value) => (
+                <motion.button
+                  key={value}
+                  onClick={() => setAmount(value)}
+                  className={`px-6 py-2 rounded-lg font-bold transition-all ${
+                    amount === value
+                      ? 'bg-gradient-to-r from-yellow-500 to-yellow-600 text-gray-900'
+                      : 'bg-gray-700 text-white hover:bg-gray-600'
+                  }`}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  {value}
+                </motion.button>
+              ))}
+            </div>
+
+            {/* اینپوت با دکمه‌های + و - */}
+            <div className="flex items-center justify-center gap-4 mb-6">
+              <motion.button
+                onClick={decrementAmount}
+                className="w-12 h-12 rounded-full bg-gray-700 text-white flex items-center justify-center text-xl hover:bg-gray-600 transition-all"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+                disabled={amount <= 1}
+              >
+                <BsDash />
+              </motion.button>
+
+              <div className="relative">
+                <input
+                  type="number"
+                  value={amount}
+                  onChange={(e) => handleAmountChange(e.target.value)}
+                  className="w-32 h-16 text-center bg-gray-700 border-2 border-yellow-400/30 rounded-xl text-white text-2xl font-bold focus:outline-none focus:border-yellow-400 transition-all"
+                  min="1"
+                  dir="ltr"
+                />
+              </div>
+
+              <motion.button
+                onClick={incrementAmount}
+                className="w-12 h-12 rounded-full bg-gray-700 text-white flex items-center justify-center text-xl hover:bg-gray-600 transition-all"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <BsPlus />
+              </motion.button>
+            </div>
+
+            {/* دکمه خرید */}
+            <motion.button
+              className="w-full py-4 bg-gradient-to-r from-yellow-500 to-yellow-600 rounded-xl text-gray-900 font-bold text-lg flex items-center justify-center space-x-2"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <span>{t('buy.button')} {amount} LUSD</span>
+            </motion.button>
+          </div>
+        </div>
+
+        {/* بخش رای‌گیری - مطابق کامنت ۵ */}
+        <div className="max-w-2xl mx-auto mb-12">
+          <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-5 border border-gray-700">
+            <h3 className="text-lg font-bold text-white flex items-center gap-2 mb-4">
+              <span className="w-1 h-5 bg-yellow-400 rounded-full"></span>
+              {t('voting.title')}
+            </h3>
+
+            <div className="space-y-3">
+              {/* گزینه ۸ نفره */}
+              <div className="flex items-center justify-between p-3 bg-gray-700/30 rounded-xl border border-gray-600">
+                <div className="flex items-center gap-3">
+                  <span className="w-8 h-8 rounded-full bg-yellow-500/20 text-yellow-400 flex items-center justify-center font-bold">
+                    8
+                  </span>
+                  <span className="text-white text-sm">{t('voting.question', { num: 8 })}</span>
+                </div>
+                <div className="flex gap-2">
+                  <button className="px-3 py-1 bg-green-500/20 text-green-400 rounded-lg text-xs font-medium border border-green-500/30">
+                    {t('voting.continue')}
+                  </button>
+                  <button className="px-3 py-1 bg-yellow-500/20 text-yellow-400 rounded-lg text-xs font-medium border border-yellow-500/30">
+                    {t('voting.stop')}
+                  </button>
+                </div>
+              </div>
+
+              {/* گزینه ۴ نفره */}
+              <div className="flex items-center justify-between p-3 bg-gray-700/30 rounded-xl border border-gray-600">
+                <div className="flex items-center gap-3">
+                  <span className="w-8 h-8 rounded-full bg-yellow-500/20 text-yellow-400 flex items-center justify-center font-bold">
+                    4
+                  </span>
+                  <span className="text-white text-sm">{t('voting.question', { num: 4 })}</span>
+                </div>
+                <div className="flex gap-2">
+                  <button className="px-3 py-1 bg-green-500/20 text-green-400 rounded-lg text-xs font-medium border border-green-500/30">
+                    {t('voting.continue')}
+                  </button>
+                  <button className="px-3 py-1 bg-yellow-500/20 text-yellow-400 rounded-lg text-xs font-medium border border-yellow-500/30">
+                    {t('voting.stop')}
+                  </button>
+                </div>
+              </div>
+
+              {/* گزینه ۲ نفره */}
+              <div className="flex items-center justify-between p-3 bg-gray-700/30 rounded-xl border border-gray-600">
+                <div className="flex items-center gap-3">
+                  <span className="w-8 h-8 rounded-full bg-yellow-500/20 text-yellow-400 flex items-center justify-center font-bold">
+                    2
+                  </span>
+                  <span className="text-white text-sm">{t('voting.question', { num: 2 })}</span>
+                </div>
+                <div className="flex gap-2">
+                  <button className="px-3 py-1 bg-green-500/20 text-green-400 rounded-lg text-xs font-medium border border-green-500/30">
+                    {t('voting.continue')}
+                  </button>
+                  <button className="px-3 py-1 bg-yellow-500/20 text-yellow-400 rounded-lg text-xs font-medium border border-yellow-500/30">
+                    {t('voting.stop')}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* متن توضیحی مرحله دوم */}
+            <p className="text-xs text-gray-500 mt-3 text-center">
+              {t('voting.phase2Desc')}
+            </p>
+          </div>
+        </div>
 
         {/* پکیج‌های خرید */}
         <motion.div

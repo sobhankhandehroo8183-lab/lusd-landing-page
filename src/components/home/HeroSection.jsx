@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import AnimatedBox from '../common/AnimatedBox';
 import ProgressGauge from '../common/ProgressGauge';
+import GameStage from './GameStage';
 import HeroStats from './HeroStats';
 import { BsArrowRight } from 'react-icons/bs';
 
@@ -69,7 +70,7 @@ const HeroSection = () => {
       />
 
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
           {/* سمت چپ - متن و گیج */}
           <motion.div
             initial="hidden"
@@ -99,7 +100,7 @@ const HeroSection = () => {
             </motion.p>
 
             <motion.div variants={textVariants} className="mb-8">
-              <ProgressGauge current={currentCoins} max={maxCoins} size={180} />
+              <ProgressGauge current={currentCoins} max={maxCoins} size={160} />
               <p className="text-sm text-gray-500 mt-2">
                 {currentCoins} {t('hero.coinsCollected')} • {maxCoins - currentCoins} {t('hero.remaining')}
               </p>
@@ -124,14 +125,18 @@ const HeroSection = () => {
             </motion.div>
           </motion.div>
 
-          {/* سمت راست - صندوق انیمیشن‌دار */}
+          {/* سمت راست - صندوق و مراحل بازی */}
           <motion.div
             initial={{ opacity: 0, x: 100 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="flex justify-center lg:justify-end"
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="space-y-4"
           >
+            {/* صندوق */}
             <AnimatedBox coins={currentCoins} maxCoins={maxCoins} />
+            
+            {/* مراحل بازی زیر صندوق */}
+            <GameStage />
           </motion.div>
         </div>
 

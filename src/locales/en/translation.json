@@ -24,10 +24,20 @@
     "copy": "Copy Address",
     "copied": "Copied",
     "install": "Install MetaMask",
+    "modal": {
+      "title": "Connect Wallet",
+      "description": "Please enter your wallet address",
+      "placeholder": "e.g: 0x742d35Cc6634C0532925a3b844Bc454e4438f44e",
+      "confirm": "Connect",
+      "cancel": "Cancel",
+      "security": "Your wallet address is never stored"
+    },
     "error": {
       "install": "Please install MetaMask",
       "connect": "Connection error",
-      "reject": "Connection rejected"
+      "reject": "Connection rejected",
+      "enterWallet": "Please enter wallet address",
+      "invalidAddress": "Invalid wallet address"
     }
   },
   "prize": {
@@ -41,30 +51,17 @@
   },
   "game": {
     "title": "Game Stages",
-    "description": "Follow the journey through different game phases and compete for amazing rewards",
     "stage": "Stage",
-    "current": "Current Stage",
+    "participants": "Participants",
+    "prize": "Prize",
     "stages": {
       "buyToken": "Buy Token",
       "game": "Game",
-      "vote8": "8-Person Vote",
-      "vote4": "4-Person Vote",
-      "vote2": "2-Person Vote",
+      "vote8": "8-Person",
+      "vote4": "4-Person",
+      "vote2": "2-Person",
       "final": "Final"
-    },
-    "badge": "of 6",
-    "active": "Active",
-    "upcoming": "Upcoming",
-    "completed": "Completed",
-    "timeLeft": "Time Left",
-    "participants": "Participants",
-    "details": "Stage Details",
-    "startDate": "Start Date",
-    "endDate": "End Date",
-    "totalPrize": "Total Prize",
-    "minEntry": "Min. Entry",
-    "joinNow": "Join Now",
-    "ended": "Ended"
+    }
   },
   "buy": {
     "title": "Buy LUSD",
@@ -73,9 +70,9 @@
     "custom": "Custom Amount",
     "bonus": "10% First Purchase Bonus",
     "preset": {
-      "100": "100",
-      "500": "500",
-      "1000": "1000"
+      "10": "10",
+      "20": "20",
+      "50": "50"
     },
     "success": "Purchase successful",
     "error": {
@@ -169,7 +166,17 @@
     "person": "Person",
     "continue": "Continue",
     "stop": "Stop",
-    "updated": "{num}-person voting {status}"
+    "updated": "{num}-person voting {status}",
+    "question": "If you reach {num}-person stage, what is your vote?",
+    "continueDesc": "Go to next stage",
+    "stopDesc": "Distribute prize among {num} people",
+    "phase1": "Phase 1",
+    "phase2": "Phase 2",
+    "phase2Desc": "Do you want to change your vote?",
+    "locked": "Locked until {num} people are determined",
+    "yes": "Yes",
+    "no": "No",
+    "change": "Change Vote"
   },
   "ticket": {
     "title": "Buy Ticket",
@@ -199,7 +206,9 @@
     "longestStreak": "Longest Streak",
     "topReferrer": "Top Referrer",
     "days": "Days",
-    "referrals": "Referrals"
+    "referrals": "Referrals",
+    "selectRound": "Select Round",
+    "viewOnArbiscan": "View on Arbiscan"
   },
   "stats": {
     "title": "Live Stats",
@@ -290,19 +299,24 @@
     "title": "Message"
   },
   "footer": {
-    "description": "Premium NFT collection with unique digital assets and exclusive benefits for holders",
+    "description": "The first decentralized glass game platform with LUSD prizes. Transparent, secure and profitable for all players.",
     "quickLinks": "Quick Links",
-    "about": "About Us",
-    "roadmap": "Roadmap",
-    "team": "Team",
+    "game": "Game",
+    "prize": "Prize Fund",
+    "stats": "Statistics",
+    "docs": "Documentation",
     "faq": "FAQ",
-    "resources": "Resources",
-    "whitepaper": "Whitepaper",
-    "documentation": "Documentation",
-    "terms": "Terms",
-    "privacy": "Privacy",
-    "followUs": "Follow Us",
-    "rights": "All rights reserved"
+    "security": "Security",
+    "badgeAudit": "Security Audit",
+    "badgeSecure": "Smart Contract",
+    "contactUs": "Contact Us",
+    "newsletter": "Newsletter",
+    "emailPlaceholder": "Your email",
+    "subscribe": "Subscribe",
+    "rights": "All rights reserved",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "whitepaper": "Whitepaper"
   },
   "achievements": {
     "earlyBird": "Early Bird",

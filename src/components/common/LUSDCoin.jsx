@@ -1,7 +1,7 @@
 // src/components/common/LUSDCoin.jsx
 import { motion } from 'framer-motion';
 
-const LUSDCoin = ({ size = 40, className = '', animate = true }) => {
+const LUSDCoin = ({ size = 40, className = '', animate = true, variant = 'gold', text = 'LUSD' }) => {
   const coinVariants = {
     initial: { scale: 1 },
     hover: { 
@@ -19,95 +19,37 @@ const LUSDCoin = ({ size = 40, className = '', animate = true }) => {
     }
   };
 
+  const colors = {
+    gold: {
+      main: 'from-yellow-400 to-yellow-600',
+      text: 'text-yellow-900',
+      border: 'border-yellow-300'
+    },
+    white: {
+      main: 'from-gray-100 to-gray-300',
+      text: 'text-gray-800',
+      border: 'border-gray-200'
+    }
+  };
+
+  const selectedColor = colors[variant] || colors.gold;
+
   return (
-    <motion.svg
-      width={size}
-      height={size}
-      viewBox="0 0 120 120"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
+    <motion.div
+      className={`relative rounded-full bg-gradient-to-br ${selectedColor.main} flex items-center justify-center font-bold shadow-xl border-2 ${selectedColor.border}`}
+      style={{
+        width: size,
+        height: size,
+        boxShadow: variant === 'gold' ? '0 0 15px gold, inset 0 -2px 5px rgba(0,0,0,0.2)' : '0 0 10px rgba(255,255,255,0.5), inset 0 -2px 5px rgba(0,0,0,0.1)',
+      }}
       variants={animate ? coinVariants : {}}
       whileHover="hover"
       animate={animate ? "pulse" : ""}
     >
-      {/* تعریف گرادیانت‌ها */}
-      <defs>
-        <linearGradient id="goldMain" x1="20%" y1="20%" x2="80%" y2="80%">
-          <stop offset="0%" stopColor="#FFD700" />
-          <stop offset="50%" stopColor="#FDB931" />
-          <stop offset="100%" stopColor="#B8860B" />
-        </linearGradient>
-        
-        <linearGradient id="goldEdge" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#FFF9E6" />
-          <stop offset="50%" stopColor="#FFD700" />
-          <stop offset="100%" stopColor="#CD7F32" />
-        </linearGradient>
-        
-        <radialGradient id="shine" cx="30%" cy="30%" r="50%">
-          <stop offset="0%" stopColor="white" stopOpacity="0.9" />
-          <stop offset="80%" stopColor="white" stopOpacity="0" />
-        </radialGradient>
-        
-        <filter id="coinShadow">
-          <feDropShadow dx="3" dy="5" stdDeviation="4" floodOpacity="0.3"/>
-        </filter>
-      </defs>
-
-      {/* بدنه اصلی سکه */}
-      <circle 
-        cx="60" 
-        cy="60" 
-        r="50" 
-        fill="url(#goldMain)" 
-        filter="url(#coinShadow)"
-      />
-      
-      {/* لبه سکه */}
-      <circle 
-        cx="60" 
-        cy="60" 
-        r="50" 
-        fill="none" 
-        stroke="url(#goldEdge)" 
-        strokeWidth="5"
-      />
-      
-      {/* حلقه داخلی ساده */}
-      <circle 
-        cx="60" 
-        cy="60" 
-        r="40" 
-        fill="none" 
-        stroke="rgba(255,255,200,0.2)" 
-        strokeWidth="2"
-      />
-      
-      {/* براقیت اصلی */}
-      <circle 
-        cx="40" 
-        cy="45" 
-        r="25" 
-        fill="url(#shine)" 
-      />
-      
-      {/* نوشته LUSD درشت و واضح */}
-      <text
-        x="60"
-        y="75"
-        textAnchor="middle"
-        fill="white"
-        fontSize="38"
-        fontWeight="bold"
-        fontFamily="Inter, Arial, sans-serif"
-        stroke="#8B4513"
-        strokeWidth="3"
-        paintOrder="stroke"
-      >
-        LUSD
-      </text>
-    </motion.svg>
+      <span className={`text-xs font-bold ${selectedColor.text}`}>
+        {text}
+      </span>
+    </motion.div>
   );
 };
 

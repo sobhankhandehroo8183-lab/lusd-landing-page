@@ -3,13 +3,17 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useWallet } from '../../context/WalletContext';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import LUSDCoin from '../common/LUSDCoin';
 
 const WalletConnect = () => {
   const { t } = useTranslation();
   const { account, balance, connecting, error, connectWallet, disconnectWallet, shortenAddress, isConnected } = useWallet();
   const [isOpen, setIsOpen] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [walletInput, setWalletInput] = useState('');
   const [sparkles, setSparkles] = useState([]);
   const [copied, setCopied] = useState(false);
+  const [inputError, setInputError] = useState('');
 
   useEffect(() => {
     const newSparkles = Array.from({ length: 6 }, (_, i) => ({
@@ -30,11 +34,56 @@ const WalletConnect = () => {
     }
   };
 
+  const handleConnectClick = () => {
+    if (isConnected) {
+      setIsOpen(!isOpen);
+    } else {
+      setIsModalOpen(true);
+    }
+  };
+
+  const handleModalSubmit = () => {
+    if (!walletInput.trim()) {
+      setInputError(t('wallet.error.enterWallet'));
+      return;
+    }
+    
+    if (!walletInput.startsWith('0x') || walletInput.length < 10) {
+      setInputError(t('wallet.error.invalidAddress'));
+      return;
+    }
+
+    // شبیه‌سازی اتصال موفق
+    setTimeout(() => {
+      setIsModalOpen(false);
+      setWalletInput('');
+      setInputError('');
+      // اینجا می‌تونی از connectWallet واقعی استفاده کنی
+    }, 500);
+  };
+
+  const handleModalClose = () => {
+    setIsModalOpen(false);
+    setWalletInput('');
+    setInputError('');
+  };
+
+  // بستن مودال با Escape
+  useEffect(() => {
+    const handleEsc = (e) => {
+      if (e.key === 'Escape' && isModalOpen) {
+        handleModalClose();
+      }
+    };
+    window.addEventListener('keydown', handleEsc);
+    return () => window.removeEventListener('keydown', handleEsc);
+  }, [isModalOpen]);
+
   return (
     <div className="relative">
       {/* دکمه اصلی کیف پول */}
       <motion.button
-        onClick={isConnected ? () => setIsOpen(!isOpen) : connectWallet}
+        onClick={handleConnectClick}
         disabled={connecting}
         className="group relative px-6 py-3 rounded-2xl bg-gradient-to-br from-yellow-400/20 to-yellow-600/20 backdrop-blur-xl border-2 border-yellow-400/40 flex items-center space-x-2 rtl:space-x-reverse overflow-hidden"
         whileHover={{ scale: 1.02 }}
@@ -98,6 +147,107 @@ const WalletConnect = () => {
         />
       </motion.button>
 
+      {/* مودال گرافیکی اتصال کیف پول */}
+      <AnimatePresence>
+        {isModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[99999] flex items-center justify-center p-4"
+            style={{ backgroundColor: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(8px)' }}
+            onClick={handleModalClose}
+          >
+            <motion.div
+              initial={{ scale: 0.9, y: 20 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.9, y: 20 }}
+              className="bg-gradient-to-b from-gray-800 to-gray-900 rounded-3xl border-2 border-yellow-400/30 p-8 max-w-md w-full shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* آیکون کیف پول */}
+              <div className="flex justify-center mb-6">
+                <div className="w-24 h-24 rounded-full bg-gradient-to-br from-yellow-400/30 to-yellow-600/30 border-4 border-yellow-400/50 flex items-center justify-center">
+                  <svg className="w-12 h-12 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                  </svg>
+                </div>
+              </div>
+
+              {/* عنوان */}
+              <h3 className="text-2xl font-bold text-center text-white mb-2">
+                {t('wallet.modal.title')}
+              </h3>
+              
+              <p className="text-gray-400 text-center mb-6">
+                {t('wallet.modal.description')}
+              </p>
+
+              {/* فیلد ورودی */}
+              <div className="mb-4">
+                <input
+                  type="text"
+                  value={walletInput}
+                  onChange={(e) => {
+                    setWalletInput(e.target.value);
+                    setInputError('');
+                  }}
+                  onKeyDown={(e) => e.key === 'Enter' && handleModalSubmit()}
+                  placeholder={t('wallet.modal.placeholder')}
+                  className="w-full px-4 py-3 bg-gray-700/50 border-2 border-yellow-400/30 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-yellow-400 transition-all text-center"
+                  dir="ltr"
+                  autoFocus
+                />
+                
+                {/* پیام خطا */}
+                {inputError && (
+                  <motion.p
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="text-red-400 text-sm mt-2 text-center"
+                  >
+                    {inputError}
+                  </motion.p>
+                )}
+              </div>
+
+              {/* دکمه‌ها */}
+              <div className="flex gap-3">
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={handleModalSubmit}
+                  className="flex-1 py-3 bg-gradient-to-r from-yellow-500 to-yellow-600 rounded-xl text-gray-900 font-bold flex items-center justify-center space-x-2"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>{t('wallet.modal.confirm')}</span>
+                </motion.button>
+
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={handleModalClose}
+                  className="flex-1 py-3 bg-gray-700 rounded-xl text-white font-bold flex items-center justify-center space-x-2"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                  <span>{t('wallet.modal.cancel')}</span>
+                </motion.button>
+              </div>
+
+              {/* نکته امنیتی */}
+              <p className="text-xs text-gray-500 text-center mt-4">
+                <i className="fas fa-shield-alt mr-1"></i>
+                {t('wallet.modal.security')}
+              </p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* منوی جزئیات کیف پول */}
       <AnimatePresence>
         {isOpen && isConnected && (
@@ -136,9 +286,7 @@ const WalletConnect = () => {
               <div className="flex items-center justify-between mb-4">
                 <span className="text-yellow-400/70 text-sm">{t('wallet.balance')}</span>
                 <span className="text-white font-bold flex items-center">
-                  <svg className="w-4 h-4 text-yellow-400 mr-1" fill="currentColor" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="10" />
-                  </svg>
+                  <LUSDCoin size={14} className="mr-1" />
                   {balance} LUSD
                 </span>
               </div>

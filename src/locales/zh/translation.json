@@ -24,10 +24,20 @@
     "copy": "复制地址",
     "copied": "已复制",
     "install": "安装 MetaMask",
+    "modal": {
+      "title": "连接钱包",
+      "description": "请输入您的钱包地址",
+      "placeholder": "例如: 0x742d35Cc6634C0532925a3b844Bc454e4438f44e",
+      "confirm": "连接",
+      "cancel": "取消",
+      "security": "您的钱包地址永远不会被存储"
+    },
     "error": {
       "install": "请安装 MetaMask",
       "connect": "连接错误",
-      "reject": "连接被拒绝"
+      "reject": "连接被拒绝",
+      "enterWallet": "请输入钱包地址",
+      "invalidAddress": "无效的钱包地址"
     }
   },
   "prize": {
@@ -41,30 +51,17 @@
   },
   "game": {
     "title": "游戏阶段",
-    "description": "跟随不同游戏阶段的旅程，竞争丰厚奖励",
     "stage": "阶段",
-    "current": "当前阶段",
+    "participants": "参与者",
+    "prize": "奖金",
     "stages": {
       "buyToken": "购买代币",
       "game": "游戏",
-      "vote8": "8人投票",
-      "vote4": "4人投票",
-      "vote2": "2人投票",
+      "vote8": "8人",
+      "vote4": "4人",
+      "vote2": "2人",
       "final": "决赛"
-    },
-    "badge": "之 6",
-    "active": "活跃",
-    "upcoming": "即将到来",
-    "completed": "已完成",
-    "timeLeft": "剩余时间",
-    "participants": "参与者",
-    "details": "阶段详情",
-    "startDate": "开始日期",
-    "endDate": "结束日期",
-    "totalPrize": "总奖金",
-    "minEntry": "最低入场",
-    "joinNow": "立即加入",
-    "ended": "已结束"
+    }
   },
   "buy": {
     "title": "购买 LUSD",
@@ -73,9 +70,9 @@
     "custom": "自定义金额",
     "bonus": "首次购买 10% 奖励",
     "preset": {
-      "100": "100",
-      "500": "500",
-      "1000": "1000"
+      "10": "10",
+      "20": "20",
+      "50": "50"
     },
     "success": "购买成功",
     "error": {
@@ -169,7 +166,17 @@
     "person": "人",
     "continue": "继续",
     "stop": "停止",
-    "updated": "{num}人投票已{status}"
+    "updated": "{num}人投票已{status}",
+    "question": "如果您进入{num}人阶段，您的投票是什么？",
+    "continueDesc": "进入下一阶段",
+    "stopDesc": "在{num}人之间分配奖金",
+    "phase1": "第一阶段",
+    "phase2": "第二阶段",
+    "phase2Desc": "您想改变您的投票吗？",
+    "locked": "锁定直到确定{num}人",
+    "yes": "是",
+    "no": "否",
+    "change": "改变投票"
   },
   "ticket": {
     "title": "购买门票",
@@ -199,7 +206,9 @@
     "longestStreak": "最长连续",
     "topReferrer": "最佳推荐人",
     "days": "天",
-    "referrals": "推荐"
+    "referrals": "推荐",
+    "selectRound": "选择轮次",
+    "viewOnArbiscan": "在 Arbiscan 上查看"
   },
   "stats": {
     "title": "实时统计",
@@ -290,19 +299,24 @@
     "title": "消息"
   },
   "footer": {
-    "description": "优质 NFT 收藏，拥有独特的数字资产和为持有者提供的独家福利",
+    "description": "首个去中心化玻璃游戏平台，提供 LUSD 奖金。透明、安全，为所有玩家带来收益。",
     "quickLinks": "快速链接",
-    "about": "关于我们",
-    "roadmap": "路线图",
-    "team": "团队",
+    "game": "游戏",
+    "prize": "奖池",
+    "stats": "统计",
+    "docs": "文档",
     "faq": "常见问题",
-    "resources": "资源",
-    "whitepaper": "白皮书",
-    "documentation": "文档",
-    "terms": "条款",
-    "privacy": "隐私",
-    "followUs": "关注我们",
-    "rights": "版权所有"
+    "security": "安全",
+    "badgeAudit": "安全审计",
+    "badgeSecure": "智能合约",
+    "contactUs": "联系我们",
+    "newsletter": "订阅新闻",
+    "emailPlaceholder": "您的邮箱",
+    "subscribe": "订阅",
+    "rights": "版权所有",
+    "terms": "服务条款",
+    "privacy": "隐私政策",
+    "whitepaper": "白皮书"
   },
   "achievements": {
     "earlyBird": "早鸟",

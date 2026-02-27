@@ -4,7 +4,6 @@ import { useTheme } from './context/ThemeContext';
 import { useTranslation } from 'react-i18next';
 import Layout from './components/layout/Layout';
 import HeroSection from './components/home/HeroSection';
-import GameStage from './components/home/GameStage';
 import BuyPackages from './components/home/BuyPackages';
 import BuyButton from './components/home/BuyButton';
 import PaymentHistory from './components/home/PaymentHistory';
@@ -39,7 +38,7 @@ function App() {
     root.style.setProperty('--transition-duration', '0.5s');
   }, [theme]);
 
-  // ذرات پس‌زمینه (با سایز کمتر)
+  // ذرات پس‌زمینه
   const particles = [...Array(30)].map((_, i) => ({
     id: i,
     left: Math.random() * 100,
@@ -78,7 +77,6 @@ function App() {
             {theme === 'dark' ? '🌙' : '☀️'}
           </motion.div>
           
-          {/* متن لودینگ */}
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -100,14 +98,14 @@ function App() {
         >
           <Layout>
             <HeroSection />
-            <GameStage />
+            {/* GameStage از اینجا حذف شد - فقط توی HeroSection هست */}
             <BuyPackages />
             <BuyButton />
             <PaymentHistory />
             <ActiveParticipants />
           </Layout>
 
-          {/* دکمه بازگشت به بالا - با طراحی جدید */}
+          {/* دکمه بازگشت به بالا */}
           <motion.button
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
@@ -119,15 +117,10 @@ function App() {
               boxShadow: '0 10px 25px rgba(0,0,0,0.3), 0 0 30px rgba(255,215,0,0.3)',
             }}
           >
-            {/* افکت شیشه‌ای */}
             <div className="absolute inset-0 bg-gradient-to-br from-white/30 to-transparent" />
-            
-            {/* آیکون */}
             <span className="relative z-10 text-2xl text-yellow-400 transform transition-transform group-hover:-translate-y-1">
               ↑
             </span>
-            
-            {/* حلقه نورانی */}
             <motion.div
               className="absolute inset-0 border-2 border-yellow-400/60 rounded-2xl"
               animate={{
@@ -138,7 +131,7 @@ function App() {
             />
           </motion.button>
 
-          {/* افکت پارتیکل - ساده‌تر */}
+          {/* افکت پارتیکل */}
           <div className="fixed inset-0 pointer-events-none z-0">
             {particles.map((particle) => (
               <motion.div

@@ -1,70 +1,253 @@
 // src/components/layout/Footer.jsx
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { FaTwitter, FaDiscord, FaTelegram, FaGithub } from 'react-icons/fa';
+import { 
+  FaTwitter, 
+  FaDiscord, 
+  FaTelegram, 
+  FaGithub,
+  FaYoutube,
+  FaInstagram,
+  FaEnvelope,
+  FaGlobe,
+  FaGamepad,
+  FaGift,
+  FaChartLine,
+  FaFileAlt,
+  FaQuestionCircle,
+  FaShieldAlt,
+  FaCrown
+} from 'react-icons/fa';
+import { BsLightningCharge } from 'react-icons/bs';
+import LUSDCoin from '../common/LUSDCoin';
 
 const Footer = () => {
   const { t } = useTranslation();
 
+  const socialLinks = [
+    { icon: <FaTwitter />, href: '#', color: 'hover:text-blue-400' },
+    { icon: <FaDiscord />, href: '#', color: 'hover:text-indigo-400' },
+    { icon: <FaTelegram />, href: '#', color: 'hover:text-sky-400' },
+    { icon: <FaGithub />, href: '#', color: 'hover:text-gray-300' },
+    { icon: <FaYoutube />, href: '#', color: 'hover:text-red-500' },
+    { icon: <FaInstagram />, href: '#', color: 'hover:text-pink-500' }
+  ];
+
+  const quickLinks = [
+    { icon: <FaGamepad />, key: 'game', href: '#' },
+    { icon: <FaGift />, key: 'prize', href: '#' },
+    { icon: <FaChartLine />, key: 'stats', href: '#' },
+    { icon: <FaFileAlt />, key: 'docs', href: '#' },
+    { icon: <FaQuestionCircle />, key: 'faq', href: '#' },
+    { icon: <FaShieldAlt />, key: 'security', href: '#' }
+  ];
+
+  const contactInfo = [
+    { icon: <FaEnvelope />, text: 'support@lusd.game', href: 'mailto:support@lusd.game' },
+    { icon: <FaGlobe />, text: 'www.lusd.game', href: 'https://www.lusd.game' },
+    { icon: <FaTelegram />, text: '@LUSD_Community', href: 'https://t.me/LUSD_Community' }
+  ];
+
   return (
-    <footer className="bg-gray-900 border-t border-gray-800 py-12">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* درباره */}
-          <div>
-            <h3 className="text-xl font-bold bg-gradient-to-r from-yellow-400 to-yellow-600 text-transparent bg-clip-text mb-4">
-              LUSD
-            </h3>
-            <p className="text-gray-400 text-sm">
+    <footer className="relative bg-gradient-to-b from-gray-900 to-gray-950 border-t border-yellow-400/20 overflow-hidden">
+      {/* پس‌زمینه با سکه‌های شناور */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-10 left-10 opacity-5">
+          <LUSDCoin size={80} />
+        </div>
+        <div className="absolute bottom-10 right-10 opacity-5">
+          <LUSDCoin size={120} />
+        </div>
+        <div className="absolute top-1/2 left-1/4 opacity-5">
+          <LUSDCoin size={60} />
+        </div>
+        
+        {/* گرادیانت‌های نوری */}
+        <div className="absolute top-0 left-0 w-96 h-96 bg-yellow-500/10 rounded-full filter blur-3xl"></div>
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-orange-500/10 rounded-full filter blur-3xl"></div>
+      </div>
+
+      <div className="container mx-auto px-4 py-16 relative z-10">
+        {/* بخش اصلی فوتر - ۳ ستونه */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 mb-12">
+          {/* ستون اول - لوگو و توضیحات */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="space-y-4"
+          >
+            <div className="flex items-center gap-3">
+              <div className="relative">
+                <div className="absolute inset-0 bg-yellow-400 blur-lg opacity-50"></div>
+                <FaCrown className="relative text-4xl text-yellow-400" />
+              </div>
+              <span className="text-2xl font-bold bg-gradient-to-r from-yellow-400 to-yellow-600 text-transparent bg-clip-text">
+                LUSD
+              </span>
+            </div>
+
+            <p className="text-gray-400 text-sm leading-relaxed max-w-sm">
               {t('footer.description')}
             </p>
-          </div>
 
-          {/* لینک‌های سریع */}
-          <div>
-            <h4 className="text-white font-semibold mb-4">{t('footer.quickLinks')}</h4>
-            <ul className="space-y-2">
-              <li><a href="#about" className="text-gray-400 hover:text-yellow-400 transition">{t('footer.about')}</a></li>
-              <li><a href="#roadmap" className="text-gray-400 hover:text-yellow-400 transition">{t('footer.roadmap')}</a></li>
-              <li><a href="#team" className="text-gray-400 hover:text-yellow-400 transition">{t('footer.team')}</a></li>
-              <li><a href="#faq" className="text-gray-400 hover:text-yellow-400 transition">{t('footer.faq')}</a></li>
-            </ul>
-          </div>
-
-          {/* منابع */}
-          <div>
-            <h4 className="text-white font-semibold mb-4">{t('footer.resources')}</h4>
-            <ul className="space-y-2">
-              <li><a href="#whitepaper" className="text-gray-400 hover:text-yellow-400 transition">{t('footer.whitepaper')}</a></li>
-              <li><a href="#docs" className="text-gray-400 hover:text-yellow-400 transition">{t('footer.documentation')}</a></li>
-              <li><a href="#terms" className="text-gray-400 hover:text-yellow-400 transition">{t('footer.terms')}</a></li>
-              <li><a href="#privacy" className="text-gray-400 hover:text-yellow-400 transition">{t('footer.privacy')}</a></li>
-            </ul>
-          </div>
-
-          {/* شبکه‌های اجتماعی */}
-          <div>
-            <h4 className="text-white font-semibold mb-4">{t('footer.followUs')}</h4>
-            <div className="flex space-x-4">
-              <a href="#" className="text-gray-400 hover:text-yellow-400 transition text-2xl">
-                <FaTwitter />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-yellow-400 transition text-2xl">
-                <FaDiscord />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-yellow-400 transition text-2xl">
-                <FaTelegram />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-yellow-400 transition text-2xl">
-                <FaGithub />
-              </a>
+            {/* شبکه‌های اجتماعی - گرید ۳×۲ */}
+            <div className="grid grid-cols-3 gap-2 pt-4">
+              {socialLinks.map((social, index) => (
+                <motion.a
+                  key={index}
+                  href={social.href}
+                  whileHover={{ scale: 1.1, y: -2 }}
+                  whileTap={{ scale: 0.95 }}
+                  className={`
+                    w-10 h-10 rounded-xl bg-gray-800/50 backdrop-blur-sm
+                    border border-yellow-400/30 flex items-center justify-center
+                    text-gray-400 transition-all duration-300
+                    ${social.color} hover:border-yellow-400 hover:shadow-lg hover:shadow-yellow-400/20
+                  `}
+                >
+                  {social.icon}
+                </motion.a>
+              ))}
             </div>
-          </div>
+
+            {/* آمار سریع */}
+            <div className="flex items-center gap-4 pt-4">
+              <div className="flex items-center gap-2">
+                <BsLightningCharge className="text-yellow-400" />
+                <span className="text-sm text-gray-400">24/7 Live</span>
+              </div>
+              <div className="w-px h-4 bg-gray-700"></div>
+              <div className="flex items-center gap-2">
+                <LUSDCoin size={16} />
+                <span className="text-sm text-gray-400">LUSD</span>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* ستون دوم - لینک‌های سریع */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="space-y-4"
+          >
+            <h3 className="text-lg font-bold text-white flex items-center gap-2">
+              <span className="w-1 h-6 bg-yellow-400 rounded-full"></span>
+              {t('footer.quickLinks')}
+            </h3>
+
+            <div className="grid grid-cols-2 gap-3">
+              {quickLinks.map((link, index) => (
+                <motion.a
+                  key={index}
+                  href={link.href}
+                  whileHover={{ x: 3 }}
+                  className="flex items-center gap-2 text-gray-400 hover:text-yellow-400 transition-colors text-sm group"
+                >
+                  <span className="text-yellow-400/70 group-hover:text-yellow-400 transition-colors">
+                    {link.icon}
+                  </span>
+                  <span>{t(`footer.${link.key}`)}</span>
+                </motion.a>
+              ))}
+            </div>
+
+            {/* برچسب‌های امنیتی */}
+            <div className="flex flex-wrap gap-2 pt-4">
+              <span className="px-3 py-1 bg-yellow-500/10 border border-yellow-500/30 rounded-full text-xs text-yellow-400 flex items-center gap-1">
+                <FaShieldAlt /> {t('footer.badgeAudit')}
+              </span>
+              <span className="px-3 py-1 bg-yellow-500/10 border border-yellow-500/30 rounded-full text-xs text-yellow-400 flex items-center gap-1">
+                <BsLightningCharge /> {t('footer.badgeSecure')}
+              </span>
+            </div>
+          </motion.div>
+
+          {/* ستون سوم - اطلاعات تماس */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="space-y-4"
+          >
+            <h3 className="text-lg font-bold text-white flex items-center gap-2">
+              <span className="w-1 h-6 bg-yellow-400 rounded-full"></span>
+              {t('footer.contactUs')}
+            </h3>
+
+            <div className="space-y-3">
+              {contactInfo.map((contact, index) => (
+                <motion.a
+                  key={index}
+                  href={contact.href}
+                  whileHover={{ x: 3 }}
+                  className="flex items-center gap-3 p-3 bg-gray-800/30 backdrop-blur-sm rounded-xl border border-gray-700 hover:border-yellow-400/30 transition-all group"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-yellow-500/10 flex items-center justify-center text-yellow-400 group-hover:bg-yellow-500/20 transition-colors">
+                    {contact.icon}
+                  </div>
+                  <span className="text-sm text-gray-300 group-hover:text-white transition-colors">
+                    {contact.text}
+                  </span>
+                </motion.a>
+              ))}
+            </div>
+
+            {/* خبرنامه */}
+            <div className="pt-4">
+              <p className="text-xs text-gray-500 mb-2">{t('footer.newsletter')}</p>
+              <div className="flex gap-2">
+                <input
+                  type="email"
+                  placeholder={t('footer.emailPlaceholder')}
+                  className="flex-1 px-3 py-2 bg-gray-800/50 border border-gray-700 rounded-lg text-sm text-white placeholder-gray-500 focus:outline-none focus:border-yellow-400 transition-colors"
+                />
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="px-4 py-2 bg-gradient-to-r from-yellow-500 to-yellow-600 rounded-lg text-sm font-medium text-gray-900"
+                >
+                  {t('footer.subscribe')}
+                </motion.button>
+              </div>
+            </div>
+          </motion.div>
         </div>
 
-        <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400 text-sm">
-          <p>&copy; 2026 LUSD. {t('footer.rights')}</p>
-        </div>
+        {/* خط جداکننده */}
+        <div className="h-px bg-gradient-to-r from-transparent via-yellow-400/30 to-transparent my-8"></div>
+
+        {/* بخش پایانی - کپی‌رایت و لوگو */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="flex flex-col md:flex-row items-center justify-between gap-4"
+        >
+          <div className="flex items-center gap-2 text-sm text-gray-500">
+            <LUSDCoin size={16} />
+            <span>© 2026 LUSD Fund.</span>
+            <span>{t('footer.rights')}</span>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <a href="#" className="text-xs text-gray-500 hover:text-yellow-400 transition-colors">
+              {t('footer.terms')}
+            </a>
+            <span className="text-gray-700">•</span>
+            <a href="#" className="text-xs text-gray-500 hover:text-yellow-400 transition-colors">
+              {t('footer.privacy')}
+            </a>
+            <span className="text-gray-700">•</span>
+            <a href="#" className="text-xs text-gray-500 hover:text-yellow-400 transition-colors">
+              {t('footer.whitepaper')}
+            </a>
+          </div>
+        </motion.div>
       </div>
     </footer>
   );
