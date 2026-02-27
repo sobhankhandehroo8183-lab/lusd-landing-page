@@ -1,28 +1,313 @@
 {
   "header": {
+    "title": "LUSD",
     "home": "Home",
     "collection": "Collection",
     "roadmap": "Roadmap",
-    "faq": "FAQ",
-    "connectWallet": "Connect Wallet",
-    "language": "Language"
+    "faq": "FAQ"
   },
   "hero": {
-    "welcome": "Welcome to NFT PRO",
-    "description": "Your premium NFT collection platform",
-    "getStarted": "Get Started"
+    "welcome": "Welcome to LUSD Fund",
+    "description": "Decentralized token purchase and lottery platform",
+    "getStarted": "Get Started",
+    "coinsCollected": "Coins Collected",
+    "remaining": "Remaining"
+  },
+  "wallet": {
+    "connect": "Connect Wallet",
+    "connecting": "Connecting...",
+    "disconnect": "Disconnect",
+    "address": "Wallet Address",
+    "balance": "Balance",
+    "connected": "Connected",
+    "disconnected": "Disconnected",
+    "copy": "Copy Address",
+    "copied": "Copied",
+    "install": "Install MetaMask",
+    "error": {
+      "install": "Please install MetaMask",
+      "connect": "Connection error",
+      "reject": "Connection rejected"
+    }
+  },
+  "prize": {
+    "title": "Prize Fund",
+    "current": "Current Balance",
+    "target": "Target",
+    "coins": "Coins",
+    "progress": "Progress",
+    "clickToOpen": "Click to open",
+    "clickToClose": "Click to close"
+  },
+  "game": {
+    "title": "Game Stages",
+    "description": "Follow the journey through different game phases and compete for amazing rewards",
+    "stage": "Stage",
+    "current": "Current Stage",
+    "stages": {
+      "buyToken": "Buy Token",
+      "game": "Game",
+      "vote8": "8-Person Vote",
+      "vote4": "4-Person Vote",
+      "vote2": "2-Person Vote",
+      "final": "Final"
+    },
+    "badge": "of 6",
+    "active": "Active",
+    "upcoming": "Upcoming",
+    "completed": "Completed",
+    "timeLeft": "Time Left",
+    "participants": "Participants",
+    "details": "Stage Details",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "totalPrize": "Total Prize",
+    "minEntry": "Min. Entry",
+    "joinNow": "Join Now",
+    "ended": "Ended"
+  },
+  "buy": {
+    "title": "Buy LUSD",
+    "description": "Choose your investment level and start earning with exclusive benefits",
+    "button": "Buy",
+    "custom": "Custom Amount",
+    "bonus": "10% First Purchase Bonus",
+    "preset": {
+      "100": "100",
+      "500": "500",
+      "1000": "1000"
+    },
+    "success": "Purchase successful",
+    "error": {
+      "amount": "Please enter amount",
+      "wallet": "Please connect wallet"
+    },
+    "packages": {
+      "starter": {
+        "name": "Starter",
+        "features": [
+          "8 LUSD Tokens",
+          "Basic Rewards",
+          "Standard Support",
+          "Entry Level Access"
+        ],
+        "bonus": "No Bonus"
+      },
+      "advanced": {
+        "name": "Advanced",
+        "features": [
+          "9 LUSD Tokens",
+          "Premium Rewards",
+          "Priority Support",
+          "Advanced Features",
+          "Early Access"
+        ],
+        "bonus": "+2 Bonus Tokens"
+      },
+      "elite": {
+        "name": "Elite",
+        "features": [
+          "15 LUSD Tokens",
+          "Legendary Rewards",
+          "VIP Support",
+          "All Features",
+          "Exclusive Access",
+          "Governance Rights"
+        ],
+        "bonus": "+5 Bonus Tokens + NFT"
+      }
+    },
+    "limitedOffer": "Limited Time Offer",
+    "stats": {
+      "totalSold": "Total Sold",
+      "totalStaked": "LUSD Staked",
+      "holders": "Holders"
+    },
+    "mostPopular": "MOST POPULAR",
+    "buyButton": "Buy",
+    "tokens": "Tokens",
+    "autoMode": {
+      "title": "Auto-Investment Mode",
+      "description": "Your packages will automatically reinvest earnings"
+    },
+    "pack": "Pack",
+    "steps": {
+      "select": "Select Package",
+      "address": "Prize Address",
+      "confirm": "Confirmation"
+    },
+    "errors": {
+      "connectFirst": "Please connect your wallet first",
+      "selectPackage": "Please select a package",
+      "enterAddress": "Please enter prize wallet address"
+    },
+    "finalStep": "FINAL STEP",
+    "completeTitle": "Complete Your Purchase",
+    "completeDescription": "One more step to secure your tokens and start earning",
+    "prizeAddressDescription": "Where should we send your prizes if you win?",
+    "sameAsWallet": "Same as connected wallet",
+    "differentWallet": "Different wallet address",
+    "enterAddressPlaceholder": "Enter wallet address (0x...)",
+    "copied": "Copied!",
+    "copy": "Copy",
+    "back": "Back",
+    "continue": "Continue",
+    "processing": "Processing...",
+    "confirm": "Confirm Purchase",
+    "secure": "Secure Transaction",
+    "instant": "Instant Delivery",
+    "guaranteed": "Guaranteed Bonus",
+    "package": "Package",
+    "price": "Price",
+    "prizeAddress": "Prize Address",
+    "success": "Purchase Successful!",
+    "successMessage": "Your tokens will be credited soon",
+    "bestSeller": "BEST SELLER"
+  },
+  "voting": {
+    "title": "Voting Control",
+    "person": "Person",
+    "continue": "Continue",
+    "stop": "Stop",
+    "updated": "{num}-person voting {status}"
+  },
+  "ticket": {
+    "title": "Buy Ticket",
+    "button": "Golden Ticket",
+    "price": "250 LUSD",
+    "prizeWallet": "Prize Wallet Address",
+    "warning": "If you win, the prize will be sent to this address",
+    "success": "Ticket purchased successfully",
+    "error": {
+      "wallet": "Please enter wallet address"
+    }
+  },
+  "hallOfFame": {
+    "title": "Hall of Fame",
+    "description": "Meet our top investors and community members",
+    "viewAll": "View All",
+    "round": "Round",
+    "winner": "Winner",
+    "rank": "Rank",
+    "participant": "Participant",
+    "level": "Level",
+    "tokens": "Tokens",
+    "packages": "Packages",
+    "achievements": "Achievements",
+    "all": "All Participants",
+    "topHolder": "Top Holder",
+    "longestStreak": "Longest Streak",
+    "topReferrer": "Top Referrer",
+    "days": "Days",
+    "referrals": "Referrals"
+  },
+  "stats": {
+    "title": "Live Stats",
+    "topBuyer": "Top Buyer",
+    "participants": "Participants",
+    "totalTokens": "Total Tokens",
+    "average": "Average",
+    "online": "Online",
+    "countdown": "to Draw",
+    "totalParticipants": "Total Participants",
+    "activeToday": "Active Today",
+    "avgPerUser": "Avg per User",
+    "whales": "Whales (100+ Tokens)",
+    "mostActive": "Most Active",
+    "newThisWeek": "New This Week"
+  },
+  "payment": {
+    "title": "Payment History",
+    "description": "Recent purchases from our community members",
+    "liveTransactions": "LIVE TRANSACTIONS",
+    "stats": {
+      "totalTransactions": "Total Transactions",
+      "totalVolume": "Total Volume",
+      "uniqueWallets": "Unique Wallets",
+      "averagePurchase": "Average Purchase"
+    },
+    "filters": {
+      "all": "All Time",
+      "today": "Today",
+      "week": "This Week",
+      "month": "This Month"
+    },
+    "searchPlaceholder": "Search by wallet or hash...",
+    "sortBy": "Sort By",
+    "packageType": "Package Type",
+    "sort": {
+      "date": "Date",
+      "amount": "Amount",
+      "value": "Value"
+    },
+    "table": {
+      "wallet": "Wallet",
+      "package": "Package",
+      "tokens": "Tokens",
+      "value": "Value",
+      "bonus": "Bonus",
+      "time": "Time"
+    },
+    "showLess": "Show Less",
+    "viewAll": "View All {count} Transactions",
+    "minutesAgo": "{minutes} minutes ago",
+    "hoursAgo": "{hours} hours ago",
+    "email": {
+      "title": "Get Email Updates",
+      "description": "Receive notifications about new purchases, bonuses, and exclusive offers",
+      "placeholder": "Enter your email",
+      "subscribe": "Subscribe",
+      "success": "Successfully subscribed!"
+    },
+    "liveActivity": {
+      "title": "Live Activity",
+      "transactions": "{count} transactions in last hour",
+      "wallets": "{count} new wallets connected",
+      "elite": "{count} Elite packs purchased"
+    },
+    "details": {
+      "title": "Transaction Details",
+      "hash": "Transaction Hash",
+      "wallet": "Wallet",
+      "package": "Package",
+      "tokens": "Tokens",
+      "value": "Value",
+      "bonus": "Bonus",
+      "date": "Date",
+      "close": "Close"
+    }
+  },
+  "modal": {
+    "title": "Connect Wallet",
+    "options": {
+      "metamask": "MetaMask",
+      "walletconnect": "WalletConnect",
+      "coinbase": "Coinbase"
+    },
+    "close": "Close"
+  },
+  "notification": {
+    "title": "Message"
   },
   "footer": {
-    "about": "About",
+    "description": "Premium NFT collection with unique digital assets and exclusive benefits for holders",
     "quickLinks": "Quick Links",
+    "about": "About Us",
+    "roadmap": "Roadmap",
+    "team": "Team",
+    "faq": "FAQ",
     "resources": "Resources",
+    "whitepaper": "Whitepaper",
+    "documentation": "Documentation",
+    "terms": "Terms",
+    "privacy": "Privacy",
     "followUs": "Follow Us",
     "rights": "All rights reserved"
   },
-  "wallet": {
-    "connecting": "Connecting...",
-    "address": "Address",
-    "balance": "Balance",
-    "disconnect": "Disconnect"
-  }
+  "achievements": {
+    "earlyBird": "Early Bird",
+    "whale": "Whale",
+    "vip": "VIP"
+  },
+  "locale": "en"
 }

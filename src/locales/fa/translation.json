@@ -1,28 +1,313 @@
 {
   "header": {
+    "title": "LUSD",
     "home": "خانه",
     "collection": "مجموعه",
     "roadmap": "نقشه راه",
-    "faq": "سوالات متداول",
-    "connectWallet": "اتصال کیف پول",
-    "language": "زبان"
+    "faq": "سوالات متداول"
   },
   "hero": {
-    "welcome": "به NFT PRO خوش آمدید",
-    "description": "پلتفرم برتر مجموعه‌های NFT",
-    "getStarted": "شروع کنید"
-  },
-  "footer": {
-    "about": "درباره ما",
-    "quickLinks": "لینک‌های سریع",
-    "resources": "منابع",
-    "followUs": "ما را دنبال کنید",
-    "rights": "تمام حقوق محفوظ است"
+    "welcome": "به صندوق LUSD خوش آمدید",
+    "description": "پلتفرم غیرمتمرکز خرید توکن و شرکت در قرعه‌کشی",
+    "getStarted": "شروع کنید",
+    "coinsCollected": "سکه جمع‌آوری شده",
+    "remaining": "باقی‌مانده"
   },
   "wallet": {
+    "connect": "اتصال کیف پول",
     "connecting": "در حال اتصال...",
+    "disconnect": "قطع اتصال",
     "address": "آدرس کیف پول",
     "balance": "موجودی",
-    "disconnect": "قطع اتصال"
-  }
+    "connected": "متصل",
+    "disconnected": "قطع",
+    "copy": "کپی آدرس",
+    "copied": "کپی شد",
+    "install": "نصب متامسک",
+    "error": {
+      "install": "لطفا متامسک را نصب کنید",
+      "connect": "خطا در اتصال",
+      "reject": "اتصال رد شد"
+    }
+  },
+  "prize": {
+    "title": "صندوق جوایز",
+    "current": "موجودی فعلی",
+    "target": "هدف",
+    "coins": "تعداد سکه",
+    "progress": "پیشرفت",
+    "clickToOpen": "برای باز کردن کلیک کنید",
+    "clickToClose": "برای بستن کلیک کنید"
+  },
+  "game": {
+    "title": "مراحل بازی",
+    "description": "مراحل مختلف بازی را دنبال کنید و جوایز عالی برنده شوید",
+    "stage": "مرحله",
+    "current": "مرحله فعلی",
+    "stages": {
+      "buyToken": "خرید توکن",
+      "game": "بازی",
+      "vote8": "رای‌گیری ۸ نفره",
+      "vote4": "رای‌گیری ۴ نفره",
+      "vote2": "رای‌گیری ۲ نفره",
+      "final": "فینال"
+    },
+    "badge": "از ۶",
+    "active": "فعال",
+    "upcoming": "پیش رو",
+    "completed": "تکمیل شده",
+    "timeLeft": "زمان باقی‌مانده",
+    "participants": "شرکت‌کنندگان",
+    "details": "جزئیات مرحله",
+    "startDate": "تاریخ شروع",
+    "endDate": "تاریخ پایان",
+    "totalPrize": "جایزه کل",
+    "minEntry": "حداقل ورود",
+    "joinNow": "همین حالا شرکت کنید",
+    "ended": "پایان یافته"
+  },
+  "buy": {
+    "title": "خرید LUSD",
+    "description": "سطح سرمایه‌گذاری خود را انتخاب کنید و با مزایای انحصاری شروع به کسب درآمد کنید",
+    "button": "خرید",
+    "custom": "مقدار دلخواه",
+    "bonus": "۱۰٪ پاداش خرید اول",
+    "preset": {
+      "100": "۱۰۰",
+      "500": "۵۰۰",
+      "1000": "۱۰۰۰"
+    },
+    "success": "خرید با موفقیت انجام شد",
+    "error": {
+      "amount": "لطفا مقدار را وارد کنید",
+      "wallet": "لطفا کیف پول را متصل کنید"
+    },
+    "packages": {
+      "starter": {
+        "name": "شروع",
+        "features": [
+          "۸ توکن LUSD",
+          "پاداش‌های پایه",
+          "پشتیبانی استاندارد",
+          "دسترسی سطح پایه"
+        ],
+        "bonus": "بدون پاداش"
+      },
+      "advanced": {
+        "name": "پیشرفته",
+        "features": [
+          "۹ توکن LUSD",
+          "پاداش‌های ویژه",
+          "پشتیبانی اولویت‌دار",
+          "ویژگی‌های پیشرفته",
+          "دسترسی زودهنگام"
+        ],
+        "bonus": "+۲ توکن جایزه"
+      },
+      "elite": {
+        "name": "نخبگان",
+        "features": [
+          "۱۵ توکن LUSD",
+          "پاداش‌های افسانه‌ای",
+          "پشتیبانی VIP",
+          "تمام ویژگی‌ها",
+          "دسترسی انحصاری",
+          "حق حاکمیت"
+        ],
+        "bonus": "+۵ توکن جایزه + NFT"
+      }
+    },
+    "limitedOffer": "پیشنهاد محدود",
+    "stats": {
+      "totalSold": "کل فروش",
+      "totalStaked": "سهام کل",
+      "holders": "دارندگان"
+    },
+    "mostPopular": "محبوب‌ترین",
+    "buyButton": "خرید",
+    "tokens": "توکن",
+    "autoMode": {
+      "title": "حالت سرمایه‌گذاری خودکار",
+      "description": "بسته‌های شما به طور خودکار سود را سرمایه‌گذاری مجدد می‌کنند"
+    },
+    "pack": "بسته",
+    "steps": {
+      "select": "انتخاب بسته",
+      "address": "آدرس جایزه",
+      "confirm": "تایید نهایی"
+    },
+    "errors": {
+      "connectFirst": "لطفا ابتدا کیف پول را متصل کنید",
+      "selectPackage": "لطفا یک بسته انتخاب کنید",
+      "enterAddress": "لطفا آدرس کیف پول را وارد کنید"
+    },
+    "finalStep": "مرحله نهایی",
+    "completeTitle": "تکمیل خرید",
+    "completeDescription": "یک مرحله دیگر برای دریافت توکن‌های خود",
+    "prizeAddressDescription": "اگر برنده شوید، جایزه به کجا ارسال شود؟",
+    "sameAsWallet": "همان کیف پول متصل",
+    "differentWallet": "کیف پول دیگر",
+    "enterAddressPlaceholder": "آدرس کیف پول را وارد کنید (0x...)",
+    "copied": "کپی شد!",
+    "copy": "کپی",
+    "back": "بازگشت",
+    "continue": "ادامه",
+    "processing": "در حال پردازش...",
+    "confirm": "تایید خرید",
+    "secure": "تراکنش امن",
+    "instant": "تحویل فوری",
+    "guaranteed": "پاداش تضمینی",
+    "package": "بسته",
+    "price": "قیمت",
+    "prizeAddress": "آدرس جایزه",
+    "success": "خرید موفق!",
+    "successMessage": "توکن‌های شما به زودی واریز می‌شوند",
+    "bestSeller": "پرفروش‌ترین"
+  },
+  "voting": {
+    "title": "کنترل رای‌گیری",
+    "person": "نفره",
+    "continue": "ادامه",
+    "stop": "توقف",
+    "updated": "رای‌گیری {num} نفره {status} شد"
+  },
+  "ticket": {
+    "title": "خرید بلیط",
+    "button": "بلیط طلایی",
+    "price": "۲۵۰ LUSD",
+    "prizeWallet": "کیف پول دریافت جایزه",
+    "warning": "در صورت برنده شدن، جایزه به این آدرس واریز می‌شود",
+    "success": "بلیط با موفقیت خریداری شد",
+    "error": {
+      "wallet": "لطفا آدرس کیف پول را وارد کنید"
+    }
+  },
+  "hallOfFame": {
+    "title": "تالار مشاهیر",
+    "description": "با برترین سرمایه‌گذاران و اعضای جامعه آشنا شوید",
+    "viewAll": "مشاهده همه",
+    "round": "دوره",
+    "winner": "برنده",
+    "rank": "رتبه",
+    "participant": "شرکت‌کننده",
+    "level": "سطح",
+    "tokens": "توکن",
+    "packages": "بسته‌ها",
+    "achievements": "دستاوردها",
+    "all": "همه شرکت‌کنندگان",
+    "topHolder": "بیشترین دارایی",
+    "longestStreak": "طولانی‌ترین استریک",
+    "topReferrer": "بیشترین معرفی",
+    "days": "روز",
+    "referrals": "معرفی"
+  },
+  "stats": {
+    "title": "آمار لحظه‌ای",
+    "topBuyer": "بیشترین خرید",
+    "participants": "شرکت‌کنندگان",
+    "totalTokens": "کل توکن",
+    "average": "میانگین",
+    "online": "آنلاین",
+    "countdown": "تا قرعه‌کشی",
+    "totalParticipants": "کل شرکت‌کنندگان",
+    "activeToday": "فعال امروز",
+    "avgPerUser": "میانگین هر کاربر",
+    "whales": "نهنگ‌ها (۱۰۰+ توکن)",
+    "mostActive": "فعال‌ترین",
+    "newThisWeek": "جدید این هفته"
+  },
+  "payment": {
+    "title": "تاریخچه پرداخت‌ها",
+    "description": "آخرین خریدهای اعضای جامعه ما",
+    "liveTransactions": "تراکنش‌های زنده",
+    "stats": {
+      "totalTransactions": "کل تراکنش‌ها",
+      "totalVolume": "حجم کل",
+      "uniqueWallets": "کیف پول‌های یکتا",
+      "averagePurchase": "میانگین خرید"
+    },
+    "filters": {
+      "all": "همه زمان‌ها",
+      "today": "امروز",
+      "week": "این هفته",
+      "month": "این ماه"
+    },
+    "searchPlaceholder": "جستجوی کیف پول یا هش...",
+    "sortBy": "مرتب‌سازی بر اساس",
+    "packageType": "نوع بسته",
+    "sort": {
+      "date": "تاریخ",
+      "amount": "مقدار",
+      "value": "ارزش"
+    },
+    "table": {
+      "wallet": "کیف پول",
+      "package": "بسته",
+      "tokens": "توکن",
+      "value": "ارزش",
+      "bonus": "پاداش",
+      "time": "زمان"
+    },
+    "showLess": "نمایش کمتر",
+    "viewAll": "مشاهده همه {count} تراکنش",
+    "minutesAgo": "{minutes} دقیقه پیش",
+    "hoursAgo": "{hours} ساعت پیش",
+    "email": {
+      "title": "دریافت به‌روزرسانی ایمیل",
+      "description": "در مورد خریدهای جدید، پاداش‌ها و پیشنهادات اختصاصی اطلاع‌رسانی دریافت کنید",
+      "placeholder": "ایمیل خود را وارد کنید",
+      "subscribe": "عضویت",
+      "success": "با موفقیت عضو شدید!"
+    },
+    "liveActivity": {
+      "title": "فعالیت زنده",
+      "transactions": "{count} تراکنش در ساعت گذشته",
+      "wallets": "{count} کیف پول جدید متصل شد",
+      "elite": "{count} بسته نخبگان خریداری شد"
+    },
+    "details": {
+      "title": "جزئیات تراکنش",
+      "hash": "هش تراکنش",
+      "wallet": "کیف پول",
+      "package": "بسته",
+      "tokens": "توکن",
+      "value": "ارزش",
+      "bonus": "پاداش",
+      "date": "تاریخ",
+      "close": "بستن"
+    }
+  },
+  "modal": {
+    "title": "اتصال کیف پول",
+    "options": {
+      "metamask": "متامسک",
+      "walletconnect": "والت کانکت",
+      "coinbase": "کوین‌بیس"
+    },
+    "close": "بستن"
+  },
+  "notification": {
+    "title": "پیام"
+  },
+  "footer": {
+    "description": "مجموعه NFT برتر با دارایی‌های دیجیتال منحصر به فرد و مزایای انحصاری برای دارندگان",
+    "quickLinks": "لینک‌های سریع",
+    "about": "درباره ما",
+    "roadmap": "نقشه راه",
+    "team": "تیم",
+    "faq": "سوالات متداول",
+    "resources": "منابع",
+    "whitepaper": "وایت‌پیپر",
+    "documentation": "مستندات",
+    "terms": "قوانین",
+    "privacy": "حریم خصوصی",
+    "followUs": "ما را دنبال کنید",
+    "rights": "تمامی حقوق محفوظ است"
+  },
+  "achievements": {
+    "earlyBird": "پیشگام",
+    "whale": "نهنگ",
+    "vip": "VIP"
+  },
+  "locale": "fa"
 }

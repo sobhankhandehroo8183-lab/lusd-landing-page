@@ -1,28 +1,313 @@
 {
   "header": {
+    "title": "LUSD",
     "home": "الرئيسية",
     "collection": "المجموعة",
     "roadmap": "خارطة الطريق",
-    "faq": "الأسئلة الشائعة",
-    "connectWallet": "ربط المحفظة",
-    "language": "اللغة"
+    "faq": "الأسئلة الشائعة"
   },
   "hero": {
-    "welcome": "مرحباً بك في NFT PRO",
-    "description": "منصتك المتميزة لمجموعات NFT",
-    "getStarted": "ابدأ الآن"
+    "welcome": "مرحباً بك في صندوق LUSD",
+    "description": "منصة لا مركزية لشراء التوكن والمشاركة في السحب",
+    "getStarted": "ابدأ الآن",
+    "coinsCollected": "العملات المجمعة",
+    "remaining": "المتبقي"
+  },
+  "wallet": {
+    "connect": "ربط المحفظة",
+    "connecting": "جاري الاتصال...",
+    "disconnect": "قطع الاتصال",
+    "address": "عنوان المحفظة",
+    "balance": "الرصيد",
+    "connected": "متصل",
+    "disconnected": "غير متصل",
+    "copy": "نسخ العنوان",
+    "copied": "تم النسخ",
+    "install": "تثبيت MetaMask",
+    "error": {
+      "install": "الرجاء تثبيت MetaMask",
+      "connect": "خطأ في الاتصال",
+      "reject": "تم رفض الاتصال"
+    }
+  },
+  "prize": {
+    "title": "صندوق الجوائز",
+    "current": "الرصيد الحالي",
+    "target": "الهدف",
+    "coins": "العملات",
+    "progress": "التقدم",
+    "clickToOpen": "انقر للفتح",
+    "clickToClose": "انقر للإغلاق"
+  },
+  "game": {
+    "title": "مراحل اللعبة",
+    "description": "تابع الرحلة عبر مراحل اللعبة المختلفة وتنافس على جوائز رائعة",
+    "stage": "مرحلة",
+    "current": "المرحلة الحالية",
+    "stages": {
+      "buyToken": "شراء توكن",
+      "game": "اللعبة",
+      "vote8": "تصويت ٨ أشخاص",
+      "vote4": "تصويت ٤ أشخاص",
+      "vote2": "تصويت شخصين",
+      "final": "النهائي"
+    },
+    "badge": "من ٦",
+    "active": "نشط",
+    "upcoming": "قادم",
+    "completed": "مكتمل",
+    "timeLeft": "الوقت المتبقي",
+    "participants": "المشاركون",
+    "details": "تفاصيل المرحلة",
+    "startDate": "تاريخ البدء",
+    "endDate": "تاريخ الانتهاء",
+    "totalPrize": "إجمالي الجائزة",
+    "minEntry": "الحد الأدنى للدخول",
+    "joinNow": "انضم الآن",
+    "ended": "انتهى"
+  },
+  "buy": {
+    "title": "شراء LUSD",
+    "description": "اختر مستوى استثمارك وابدأ في الكسب مع مزايا حصرية",
+    "button": "شراء",
+    "custom": "مبلغ مخصص",
+    "bonus": "١٠٪ مكافأة أول شراء",
+    "preset": {
+      "100": "١٠٠",
+      "500": "٥٠٠",
+      "1000": "١٠٠٠"
+    },
+    "success": "تم الشراء بنجاح",
+    "error": {
+      "amount": "الرجاء إدخال المبلغ",
+      "wallet": "الرجاء ربط المحفظة"
+    },
+    "packages": {
+      "starter": {
+        "name": "مبتدئ",
+        "features": [
+          "٨ توكن LUSD",
+          "مكافآت أساسية",
+          "دعم قياسي",
+          "وصول مستوى الدخول"
+        ],
+        "bonus": "بدون مكافأة"
+      },
+      "advanced": {
+        "name": "متقدم",
+        "features": [
+          "٩ توكن LUSD",
+          "مكافآت متميزة",
+          "دعم ذو أولوية",
+          "ميزات متقدمة",
+          "وصول مبكر"
+        ],
+        "bonus": "+٢ توكن مكافأة"
+      },
+      "elite": {
+        "name": "النخبة",
+        "features": [
+          "١٥ توكن LUSD",
+          "مكافآت أسطورية",
+          "دعم VIP",
+          "جميع الميزات",
+          "وصول حصري",
+          "حقوق الحوكمة"
+        ],
+        "bonus": "+٥ توكن مكافأة + NFT"
+      }
+    },
+    "limitedOffer": "عرض محدود",
+    "stats": {
+      "totalSold": "إجمالي المبيعات",
+      "totalStaked": "إجمالي المراهنات",
+      "holders": "الحائزون"
+    },
+    "mostPopular": "الأكثر شهرة",
+    "buyButton": "شراء",
+    "tokens": "توكن",
+    "autoMode": {
+      "title": "وضع الاستثمار التلقائي",
+      "description": "ستقوم حزمك بإعادة استثمار الأرباح تلقائياً"
+    },
+    "pack": "حزمة",
+    "steps": {
+      "select": "اختر الحزمة",
+      "address": "عنوان الجائزة",
+      "confirm": "التأكيد"
+    },
+    "errors": {
+      "connectFirst": "الرجاء ربط المحفظة أولاً",
+      "selectPackage": "الرجاء اختيار حزمة",
+      "enterAddress": "الرجاء إدخال عنوان المحفظة"
+    },
+    "finalStep": "الخطوة النهائية",
+    "completeTitle": "أكمل عملية الشراء",
+    "completeDescription": "خطوة واحدة أخرى لتأمين توكناتك والبدء في الكسب",
+    "prizeAddressDescription": "إذا فزت، أين نرسل الجائزة؟",
+    "sameAsWallet": "نفس المحفظة المتصلة",
+    "differentWallet": "عنوان محفظة مختلف",
+    "enterAddressPlaceholder": "أدخل عنوان المحفظة (0x...)",
+    "copied": "تم النسخ!",
+    "copy": "نسخ",
+    "back": "رجوع",
+    "continue": "استمرار",
+    "processing": "جاري المعالجة...",
+    "confirm": "تأكيد الشراء",
+    "secure": "معاملة آمنة",
+    "instant": "تسليم فوري",
+    "guaranteed": "مكافأة مضمونة",
+    "package": "الحزمة",
+    "price": "السعر",
+    "prizeAddress": "عنوان الجائزة",
+    "success": "شراء ناجح!",
+    "successMessage": "سيتم إضافة توكناتك قريباً",
+    "bestSeller": "الأكثر مبيعاً"
+  },
+  "voting": {
+    "title": "التحكم في التصويت",
+    "person": "أشخاص",
+    "continue": "استمرار",
+    "stop": "إيقاف",
+    "updated": "تم {status} التصويت لـ {num} أشخاص"
+  },
+  "ticket": {
+    "title": "شراء تذكرة",
+    "button": "تذكرة ذهبية",
+    "price": "٢٥٠ LUSD",
+    "prizeWallet": "محفظة استلام الجائزة",
+    "warning": "إذا فزت، سيتم إرسال الجائزة إلى هذا العنوان",
+    "success": "تم شراء التذكرة بنجاح",
+    "error": {
+      "wallet": "الرجاء إدخال عنوان المحفظة"
+    }
+  },
+  "hallOfFame": {
+    "title": "قاعة المشاهير",
+    "description": "تعرف على كبار المستثمرين وأعضاء المجتمع",
+    "viewAll": "عرض الكل",
+    "round": "الدورة",
+    "winner": "الفائز",
+    "rank": "الترتيب",
+    "participant": "المشارك",
+    "level": "المستوى",
+    "tokens": "التوكنات",
+    "packages": "الباقات",
+    "achievements": "الإنجازات",
+    "all": "جميع المشاركين",
+    "topHolder": "أكبر حائز",
+    "longestStreak": "أطول سلسلة",
+    "topReferrer": "أكثر مُحيل",
+    "days": "يوم",
+    "referrals": "إحالات"
+  },
+  "stats": {
+    "title": "إحصائيات حية",
+    "topBuyer": "أكثر مشتري",
+    "participants": "المشاركون",
+    "totalTokens": "إجمالي التوكن",
+    "average": "المتوسط",
+    "online": "متصل",
+    "countdown": "حتى السحب",
+    "totalParticipants": "إجمالي المشاركين",
+    "activeToday": "نشط اليوم",
+    "avgPerUser": "متوسط لكل مستخدم",
+    "whales": "الحيتان (١٠٠+ توكن)",
+    "mostActive": "الأكثر نشاطاً",
+    "newThisWeek": "جديد هذا الأسبوع"
+  },
+  "payment": {
+    "title": "سجل المدفوعات",
+    "description": "آخر المشتريات من أعضاء مجتمعنا",
+    "liveTransactions": "معاملات حية",
+    "stats": {
+      "totalTransactions": "إجمالي المعاملات",
+      "totalVolume": "إجمالي الحجم",
+      "uniqueWallets": "محافظ فريدة",
+      "averagePurchase": "متوسط الشراء"
+    },
+    "filters": {
+      "all": "كل الوقت",
+      "today": "اليوم",
+      "week": "هذا الأسبوع",
+      "month": "هذا الشهر"
+    },
+    "searchPlaceholder": "البحث عن محفظة أو هاش...",
+    "sortBy": "ترتيب حسب",
+    "packageType": "نوع الباقة",
+    "sort": {
+      "date": "التاريخ",
+      "amount": "الكمية",
+      "value": "القيمة"
+    },
+    "table": {
+      "wallet": "المحفظة",
+      "package": "الباقة",
+      "tokens": "التوكنات",
+      "value": "القيمة",
+      "bonus": "المكافأة",
+      "time": "الوقت"
+    },
+    "showLess": "عرض أقل",
+    "viewAll": "عرض الكل {count} معاملة",
+    "minutesAgo": "قبل {minutes} دقيقة",
+    "hoursAgo": "قبل {hours} ساعة",
+    "email": {
+      "title": "احصل على تحديثات البريد الإلكتروني",
+      "description": "تلقي إشعارات حول المشتريات الجديدة والمكافآت والعروض الحصرية",
+      "placeholder": "أدخل بريدك الإلكتروني",
+      "subscribe": "اشتراك",
+      "success": "تم الاشتراك بنجاح!"
+    },
+    "liveActivity": {
+      "title": "النشاط الحي",
+      "transactions": "{count} معاملة في الساعة الأخيرة",
+      "wallets": "{count} محفظة جديدة متصلة",
+      "elite": "{count} باقة نخبة تم شراؤها"
+    },
+    "details": {
+      "title": "تفاصيل المعاملة",
+      "hash": "هاش المعاملة",
+      "wallet": "المحفظة",
+      "package": "الباقة",
+      "tokens": "التوكنات",
+      "value": "القيمة",
+      "bonus": "المكافأة",
+      "date": "التاريخ",
+      "close": "إغلاق"
+    }
+  },
+  "modal": {
+    "title": "ربط المحفظة",
+    "options": {
+      "metamask": "ميتاماسك",
+      "walletconnect": "واليت كونكت",
+      "coinbase": "كوين بيز"
+    },
+    "close": "إغلاق"
+  },
+  "notification": {
+    "title": "رسالة"
   },
   "footer": {
-    "about": "عن المنصة",
+    "description": "مجموعة NFT متميزة مع أصول رقمية فريدة ومزايا حصرية للحائزين",
     "quickLinks": "روابط سريعة",
+    "about": "معلومات عنا",
+    "roadmap": "خارطة الطريق",
+    "team": "الفريق",
+    "faq": "الأسئلة الشائعة",
     "resources": "المصادر",
+    "whitepaper": "الورقة البيضاء",
+    "documentation": "الوثائق",
+    "terms": "الشروط",
+    "privacy": "الخصوصية",
     "followUs": "تابعنا",
     "rights": "جميع الحقوق محفوظة"
   },
-  "wallet": {
-    "connecting": "جاري الاتصال...",
-    "address": "عنوان المحفظة",
-    "balance": "الرصيد",
-    "disconnect": "قطع الاتصال"
-  }
+  "achievements": {
+    "earlyBird": "الطائر المبكر",
+    "whale": "الحوت",
+    "vip": "VIP"
+  },
+  "locale": "ar"
 }

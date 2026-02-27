@@ -1,28 +1,313 @@
 {
   "header": {
+    "title": "LUSD",
     "home": "首页",
     "collection": "收藏品",
     "roadmap": "路线图",
-    "faq": "常见问题",
-    "connectWallet": "连接钱包",
-    "language": "语言"
+    "faq": "常见问题"
   },
   "hero": {
-    "welcome": "欢迎来到 NFT PRO",
-    "description": "您的优质NFT收藏平台",
-    "getStarted": "开始使用"
+    "welcome": "欢迎来到 LUSD 基金",
+    "description": "去中心化代币购买和抽奖平台",
+    "getStarted": "开始使用",
+    "coinsCollected": "收集的硬币",
+    "remaining": "剩余"
+  },
+  "wallet": {
+    "connect": "连接钱包",
+    "connecting": "连接中...",
+    "disconnect": "断开连接",
+    "address": "钱包地址",
+    "balance": "余额",
+    "connected": "已连接",
+    "disconnected": "未连接",
+    "copy": "复制地址",
+    "copied": "已复制",
+    "install": "安装 MetaMask",
+    "error": {
+      "install": "请安装 MetaMask",
+      "connect": "连接错误",
+      "reject": "连接被拒绝"
+    }
+  },
+  "prize": {
+    "title": "奖池",
+    "current": "当前余额",
+    "target": "目标",
+    "coins": "硬币数量",
+    "progress": "进度",
+    "clickToOpen": "点击打开",
+    "clickToClose": "点击关闭"
+  },
+  "game": {
+    "title": "游戏阶段",
+    "description": "跟随不同游戏阶段的旅程，竞争丰厚奖励",
+    "stage": "阶段",
+    "current": "当前阶段",
+    "stages": {
+      "buyToken": "购买代币",
+      "game": "游戏",
+      "vote8": "8人投票",
+      "vote4": "4人投票",
+      "vote2": "2人投票",
+      "final": "决赛"
+    },
+    "badge": "之 6",
+    "active": "活跃",
+    "upcoming": "即将到来",
+    "completed": "已完成",
+    "timeLeft": "剩余时间",
+    "participants": "参与者",
+    "details": "阶段详情",
+    "startDate": "开始日期",
+    "endDate": "结束日期",
+    "totalPrize": "总奖金",
+    "minEntry": "最低入场",
+    "joinNow": "立即加入",
+    "ended": "已结束"
+  },
+  "buy": {
+    "title": "购买 LUSD",
+    "description": "选择您的投资级别，开始享受独家福利",
+    "button": "购买",
+    "custom": "自定义金额",
+    "bonus": "首次购买 10% 奖励",
+    "preset": {
+      "100": "100",
+      "500": "500",
+      "1000": "1000"
+    },
+    "success": "购买成功",
+    "error": {
+      "amount": "请输入金额",
+      "wallet": "请连接钱包"
+    },
+    "packages": {
+      "starter": {
+        "name": "入门",
+        "features": [
+          "8 个 LUSD 代币",
+          "基础奖励",
+          "标准支持",
+          "入门级访问"
+        ],
+        "bonus": "无奖励"
+      },
+      "advanced": {
+        "name": "高级",
+        "features": [
+          "9 个 LUSD 代币",
+          "高级奖励",
+          "优先支持",
+          "高级功能",
+          "早期访问"
+        ],
+        "bonus": "+2 奖励代币"
+      },
+      "elite": {
+        "name": "精英",
+        "features": [
+          "15 个 LUSD 代币",
+          "传奇奖励",
+          "VIP 支持",
+          "所有功能",
+          "独家访问",
+          "治理权"
+        ],
+        "bonus": "+5 奖励代币 + NFT"
+      }
+    },
+    "limitedOffer": "限时优惠",
+    "stats": {
+      "totalSold": "总销量",
+      "totalStaked": "总质押",
+      "holders": "持有者"
+    },
+    "mostPopular": "最受欢迎",
+    "buyButton": "购买",
+    "tokens": "代币",
+    "autoMode": {
+      "title": "自动投资模式",
+      "description": "您的套餐将自动再投资收益"
+    },
+    "pack": "套餐",
+    "steps": {
+      "select": "选择套餐",
+      "address": "奖品地址",
+      "confirm": "确认"
+    },
+    "errors": {
+      "connectFirst": "请先连接钱包",
+      "selectPackage": "请选择一个套餐",
+      "enterAddress": "请输入奖品钱包地址"
+    },
+    "finalStep": "最后一步",
+    "completeTitle": "完成购买",
+    "completeDescription": "再一步即可获得您的代币并开始赚钱",
+    "prizeAddressDescription": "如果您获胜，奖品发送到哪里？",
+    "sameAsWallet": "与连接的钱包相同",
+    "differentWallet": "不同的钱包地址",
+    "enterAddressPlaceholder": "输入钱包地址 (0x...)",
+    "copied": "已复制！",
+    "copy": "复制",
+    "back": "返回",
+    "continue": "继续",
+    "processing": "处理中...",
+    "confirm": "确认购买",
+    "secure": "安全交易",
+    "instant": "即时交付",
+    "guaranteed": "保证奖励",
+    "package": "套餐",
+    "price": "价格",
+    "prizeAddress": "奖品地址",
+    "success": "购买成功！",
+    "successMessage": "您的代币将很快到账",
+    "bestSeller": "畅销"
+  },
+  "voting": {
+    "title": "投票控制",
+    "person": "人",
+    "continue": "继续",
+    "stop": "停止",
+    "updated": "{num}人投票已{status}"
+  },
+  "ticket": {
+    "title": "购买门票",
+    "button": "黄金门票",
+    "price": "250 LUSD",
+    "prizeWallet": "奖品钱包地址",
+    "warning": "如果您获胜，奖品将发送到此地址",
+    "success": "门票购买成功",
+    "error": {
+      "wallet": "请输入钱包地址"
+    }
+  },
+  "hallOfFame": {
+    "title": "名人堂",
+    "description": "认识我们的顶级投资者和社区成员",
+    "viewAll": "查看全部",
+    "round": "轮次",
+    "winner": "获胜者",
+    "rank": "排名",
+    "participant": "参与者",
+    "level": "等级",
+    "tokens": "代币",
+    "packages": "套餐",
+    "achievements": "成就",
+    "all": "所有参与者",
+    "topHolder": "最高持有者",
+    "longestStreak": "最长连续",
+    "topReferrer": "最佳推荐人",
+    "days": "天",
+    "referrals": "推荐"
+  },
+  "stats": {
+    "title": "实时统计",
+    "topBuyer": "最高购买者",
+    "participants": "参与者",
+    "totalTokens": "总代币",
+    "average": "平均值",
+    "online": "在线",
+    "countdown": "至抽奖",
+    "totalParticipants": "总参与者",
+    "activeToday": "今日活跃",
+    "avgPerUser": "人均",
+    "whales": "大户 (100+ 代币)",
+    "mostActive": "最活跃",
+    "newThisWeek": "本周新人"
+  },
+  "payment": {
+    "title": "支付历史",
+    "description": "社区成员的最新购买",
+    "liveTransactions": "实时交易",
+    "stats": {
+      "totalTransactions": "总交易",
+      "totalVolume": "总量",
+      "uniqueWallets": "唯一钱包",
+      "averagePurchase": "平均购买"
+    },
+    "filters": {
+      "all": "所有时间",
+      "today": "今天",
+      "week": "本周",
+      "month": "本月"
+    },
+    "searchPlaceholder": "搜索钱包或哈希...",
+    "sortBy": "排序方式",
+    "packageType": "套餐类型",
+    "sort": {
+      "date": "日期",
+      "amount": "数量",
+      "value": "价值"
+    },
+    "table": {
+      "wallet": "钱包",
+      "package": "套餐",
+      "tokens": "代币",
+      "value": "价值",
+      "bonus": "奖励",
+      "time": "时间"
+    },
+    "showLess": "显示更少",
+    "viewAll": "查看全部 {count} 笔交易",
+    "minutesAgo": "{minutes} 分钟前",
+    "hoursAgo": "{hours} 小时前",
+    "email": {
+      "title": "获取邮件更新",
+      "description": "接收关于新购买、奖励和独家优惠的通知",
+      "placeholder": "输入您的电子邮件",
+      "subscribe": "订阅",
+      "success": "订阅成功！"
+    },
+    "liveActivity": {
+      "title": "实时活动",
+      "transactions": "过去一小时内 {count} 笔交易",
+      "wallets": "{count} 个新钱包已连接",
+      "elite": "{count} 个精英套餐已购买"
+    },
+    "details": {
+      "title": "交易详情",
+      "hash": "交易哈希",
+      "wallet": "钱包",
+      "package": "套餐",
+      "tokens": "代币",
+      "value": "价值",
+      "bonus": "奖励",
+      "date": "日期",
+      "close": "关闭"
+    }
+  },
+  "modal": {
+    "title": "连接钱包",
+    "options": {
+      "metamask": "MetaMask",
+      "walletconnect": "WalletConnect",
+      "coinbase": "Coinbase"
+    },
+    "close": "关闭"
+  },
+  "notification": {
+    "title": "消息"
   },
   "footer": {
-    "about": "关于我们",
+    "description": "优质 NFT 收藏，拥有独特的数字资产和为持有者提供的独家福利",
     "quickLinks": "快速链接",
+    "about": "关于我们",
+    "roadmap": "路线图",
+    "team": "团队",
+    "faq": "常见问题",
     "resources": "资源",
+    "whitepaper": "白皮书",
+    "documentation": "文档",
+    "terms": "条款",
+    "privacy": "隐私",
     "followUs": "关注我们",
     "rights": "版权所有"
   },
-  "wallet": {
-    "connecting": "连接中...",
-    "address": "钱包地址",
-    "balance": "余额",
-    "disconnect": "断开连接"
-  }
+  "achievements": {
+    "earlyBird": "早鸟",
+    "whale": "大户",
+    "vip": "VIP"
+  },
+  "locale": "zh"
 }
