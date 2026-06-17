@@ -1,45 +1,13 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { nodePolyfills } from 'vite-plugin-node-polyfills'
+import { viteSingleFile } from 'vite-plugin-singlefile'
 
 export default defineConfig({
-  plugins: [
-    react(),
-    nodePolyfills({
-      globals: {
-        Buffer: true,
-        global: true,
-        process: true,
-      },
-      protocolImports: true,
-    }),
-  ],
-  define: {
-    'process.env': {},
-    global: 'globalThis',
-  },
-  resolve: {
-    alias: {
-      buffer: 'buffer',
-    },
-  },
-  optimizeDeps: {
-    esbuildOptions: {
-      define: {
-        global: 'globalThis',
-      },
-    },
-  },
+  plugins: [react(), viteSingleFile()],
+  base: '/my-nft-project/', // ⚠️ اسم مخزن رو اینجا بذار (حساس به حروف بزرگ و کوچک)
   build: {
-    sourcemap: false,
-    rollupOptions: {
-      external: ['eventemitter3'], // این خط رو اضافه کن
-      output: {
-        manualChunks: {
-          vendor: ['react', 'react-dom', 'framer-motion'],
-          web3: ['@web3-react/core', '@web3-react/injected-connector', 'ethers'],
-        },
-      },
-    },
-  },
+    assetsInlineLimit: 100000000, // همه چیز داخل یک فایل
+    outDir: 'dist',
+    emptyOutDir: true,
+  }
 })
