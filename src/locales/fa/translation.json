@@ -2,9 +2,9 @@
   "header": {
     "title": "LUSD",
     "home": "خانه",
-    "collection": "مجموعه",
-    "roadmap": "نقشه راه",
-    "faq": "سوالات متداول"
+    "buy-packages": "خرید پکیج",
+    "payment": "پرداخت‌ها",
+    "hall-of-fame": "تالار مشاهیر"
   },
   "hero": {
     "welcome": "به صندوق LUSD خوش آمدید",

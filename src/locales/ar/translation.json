@@ -2,9 +2,9 @@
   "header": {
     "title": "LUSD",
     "home": "الرئيسية",
-    "collection": "المجموعة",
-    "roadmap": "خارطة الطريق",
-    "faq": "الأسئلة الشائعة"
+    "buy-packages": "شراء الباقات",
+    "payment": "المدفوعات",
+    "hall-of-fame": "قاعة المشاهير"
   },
   "hero": {
     "welcome": "مرحباً بك في صندوق LUSD",

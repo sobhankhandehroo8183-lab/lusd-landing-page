@@ -2,9 +2,9 @@
   "header": {
     "title": "LUSD",
     "home": "Home",
-    "collection": "Collection",
-    "roadmap": "Roadmap",
-    "faq": "FAQ"
+    "buy-packages": "Buy Packages",
+    "payment": "Payments",
+    "hall-of-fame": "Hall of Fame"
   },
   "hero": {
     "welcome": "Welcome to LUSD Fund",

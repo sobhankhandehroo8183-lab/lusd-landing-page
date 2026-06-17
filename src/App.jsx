@@ -1,11 +1,9 @@
-// src/App.jsx
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from './context/ThemeContext';
 import { useTranslation } from 'react-i18next';
 import Layout from './components/layout/Layout';
 import HeroSection from './components/home/HeroSection';
 import BuyPackages from './components/home/BuyPackages';
-import BuyButton from './components/home/BuyButton';
 import PaymentHistory from './components/home/PaymentHistory';
 import ActiveParticipants from './components/home/ActiveParticipants';
 import { useEffect, useState } from 'react';
@@ -15,7 +13,6 @@ function App() {
   const { i18n } = useTranslation();
   const [loading, setLoading] = useState(true);
 
-  // تنظیم جهت صفحه بر اساس زبان
   useEffect(() => {
     const savedLang = localStorage.getItem('i18nextLng') || 'fa';
     const dir = savedLang === 'fa' || savedLang === 'ar' ? 'rtl' : 'ltr';
@@ -24,21 +21,18 @@ function App() {
     document.body.className = savedLang;
   }, [i18n.language]);
 
-  // لودینگ اولیه
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 2000);
+    }, 1500);
     return () => clearTimeout(timer);
   }, []);
 
-  // افکت تغییر تم
   useEffect(() => {
     const root = document.documentElement;
     root.style.setProperty('--transition-duration', '0.5s');
   }, [theme]);
 
-  // ذرات پس‌زمینه
   const particles = [...Array(30)].map((_, i) => ({
     id: i,
     left: Math.random() * 100,
@@ -46,6 +40,14 @@ function App() {
     duration: 8 + Math.random() * 10,
     delay: Math.random() * 5,
   }));
+
+  const getLoadingText = () => {
+    const lang = i18n.language;
+    if (lang === 'fa') return 'در حال بارگذاری...';
+    if (lang === 'ar') return 'جاري التحميل...';
+    if (lang === 'zh') return '加载中...';
+    return 'Loading...';
+  };
 
   return (
     <AnimatePresence mode="wait">
@@ -83,9 +85,7 @@ function App() {
             transition={{ delay: 0.5 }}
             className="absolute bottom-20 left-1/2 transform -translate-x-1/2 text-white/80 text-lg font-medium"
           >
-            {i18n.language === 'fa' ? 'در حال بارگذاری...' : 
-             i18n.language === 'ar' ? 'جاري التحميل...' :
-             i18n.language === 'zh' ? '加载中...' : 'Loading...'}
+            {getLoadingText()}
           </motion.p>
         </motion.div>
       ) : (
@@ -97,12 +97,25 @@ function App() {
           transition={{ duration: 0.5 }}
         >
           <Layout>
-            <HeroSection />
-            {/* GameStage از اینجا حذف شد - فقط توی HeroSection هست */}
-            <BuyPackages />
-            <BuyButton />
-            <PaymentHistory />
-            <ActiveParticipants />
+            {/* بخش خانه */}
+            <section id="home">
+              <HeroSection />
+            </section>
+            
+            {/* بخش خرید پکیج‌ها */}
+            <section id="buy-packages">
+              <BuyPackages />
+            </section>
+            
+            {/* بخش تاریخچه پرداخت */}
+            <section id="payment">
+              <PaymentHistory />
+            </section>
+            
+            {/* بخش تالار مشاهیر */}
+            <section id="hall-of-fame">
+              <ActiveParticipants />
+            </section>
           </Layout>
 
           {/* دکمه بازگشت به بالا */}

@@ -2,9 +2,9 @@
   "header": {
     "title": "LUSD",
     "home": "首页",
-    "collection": "收藏品",
-    "roadmap": "路线图",
-    "faq": "常见问题"
+    "buy-packages": "购买套餐",
+    "payment": "支付记录",
+    "hall-of-fame": "名人堂"
   },
   "hero": {
     "welcome": "欢迎来到 LUSD 基金",
